@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/select_sora.dart';
 
 class QuranHomePage extends StatelessWidget {
   const QuranHomePage({super.key});
@@ -81,7 +82,15 @@ class QuranHomePage extends StatelessWidget {
                               title: 'التلاوة والترتيل',
                               subtitle: 'انطلق في تلاوة القرآن الكريم',
                               iconAsset: iconTilawa,
-                              onTap: () {},
+                              onTap: () {
+                                Navigator.pushAndRemoveUntil(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const SelectSoraPage(),
+                                  ),
+                                  (route) => false,
+                                );
+                              },
                             ),
                           ),
                           const SizedBox(width: 14),
