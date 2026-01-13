@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_application_noor_telawa/tafsier.dart';
+import 'package:flutter_application_noor_telawa/tilawa_pages/tafsier.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SurahReadPage extends StatefulWidget {

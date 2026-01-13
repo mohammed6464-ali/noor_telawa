@@ -2,7 +2,7 @@
     <!-- ✅ REQUIRED FOR API / HTTP / HTTPS -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="flutter_application_noor_telawa"
+        android:label="Noor Tilawa"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

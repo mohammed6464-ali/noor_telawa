@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_application_noor_telawa/auth_page.dart';
 import 'package:flutter_application_noor_telawa/bottom_navi.dart';
 import 'package:flutter_application_noor_telawa/home_page.dart';
-import 'package:flutter_application_noor_telawa/select_sora.dart';
+import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
 import 'package:flutter_application_noor_telawa/splash_page.dart';
-import 'package:flutter_application_noor_telawa/telawa_page.dart';
+import 'package:flutter_application_noor_telawa/tilawa_pages/telawa_page.dart';
 
 void main() {
   runApp(const MyApp());

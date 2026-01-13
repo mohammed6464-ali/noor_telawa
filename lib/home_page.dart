@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_noor_telawa/select_sora.dart';
+import 'package:flutter_application_noor_telawa/qraa/qraa_page.dart';
+import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
 
 class QuranHomePage extends StatelessWidget {
   const QuranHomePage({super.key});
@@ -126,7 +127,14 @@ class QuranHomePage extends StatelessWidget {
                               title: 'مكتبة القرّاء',
                               subtitle: 'اختر القارئ وتعلّم أصول التلاوة',
                               iconAsset: iconReaders,
-                              onTap: () {},
+                              onTap: () {
+                                Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const SelectReaderPage(),
+      ),
+    );
+                              },
                             ),
                           ),
                         ],

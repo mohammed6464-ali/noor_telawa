@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_noor_telawa/telawa_page.dart';
-import '../models/surah_model.dart';
-import '../services/quran_service.dart';
+import 'package:flutter_application_noor_telawa/tilawa_pages/telawa_page.dart';
+import '../../models/surah_model.dart';
+import '../../services/quran_service.dart';
 
 class SelectSoraPage extends StatelessWidget {
   const SelectSoraPage({super.key});
