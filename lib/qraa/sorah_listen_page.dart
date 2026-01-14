@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_application_noor_telawa/tilawa_pages/tafsier.dart';
 import 'package:just_audio/just_audio.dart';
 
 class SurahListenPage extends StatefulWidget {
@@ -129,7 +130,7 @@ class _SurahListenPageState extends State<SurahListenPage> {
                   ),
                   const SizedBox(width: 8),
                   const Text(
-                    'AI-tilawa',
+                    'الإستماع',
                     style: TextStyle(
                       fontFamily: 'Tajawal',
                       fontSize: 20,
@@ -237,16 +238,7 @@ class _SurahListenPageState extends State<SurahListenPage> {
                       },
                     ),
 
-                    // نفس مكان النسبة (ممكن نخليها ثابتة مؤقتًا)
-                    const Text(
-                      '100%',
-                      style: TextStyle(
-                        fontFamily: 'Tajawal',
-                        fontWeight: FontWeight.w700,
-                        fontSize: 16,
-                        color: primaryGreen,
-                      ),
-                    ),
+                    
 
                     // أيقونة فاضية زي الصفحة الأصلية (ممكن بعدين نعمل حاجات)
                     IconButton(
@@ -255,17 +247,14 @@ class _SurahListenPageState extends State<SurahListenPage> {
                         size: 26,
                         color: primaryGreen,
                       ),
-                      onPressed: () {},
+                      onPressed: () {openTafsirBottomSheet(
+          context: context,
+          surahNumber: widget.surahIndex,
+          surahName: widget.surahName,
+        );},
                     ),
 
-                    IconButton(
-                      icon: const Icon(
-                        Icons.mic_none_rounded,
-                        size: 26,
-                        color: primaryGreen,
-                      ),
-                      onPressed: () {},
-                    ),
+                    
                   ],
                 ),
               ),

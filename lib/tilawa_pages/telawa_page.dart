@@ -203,7 +203,7 @@ Future<void> loadSurah() async {
       ),
       const SizedBox(width: 8),
       const Text(
-        'AI-tilawa',
+        'التلاوة',
         style: TextStyle(
           fontFamily: 'Tajawal',
           fontSize: 20,
@@ -243,7 +243,7 @@ Future<void> loadSurah() async {
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      'Surah (${widget.ayatCount}) Ayat',
+                      'سورة (${widget.ayatCount}) آيات',
                       style: const TextStyle(
                         fontFamily: 'Tajawal',
                         fontSize: 16,

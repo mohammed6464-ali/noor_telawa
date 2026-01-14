@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/home_page.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/telawa_page.dart';
 import '../../models/surah_model.dart';
 import '../../services/quran_service.dart';
@@ -75,22 +76,35 @@ class SelectSoraPage extends StatelessWidget {
                     right: 18,
                     child: Row(
                       children: [
-                        Image.asset(appIcon, width: 28),
+                          IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: primaryGreen,
+          ),
+          onPressed: () {
+            Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QuranHomePage(
+
+        ),
+      ),
+    );
+          }
+        ),
+                        //Image.asset(appIcon, width: 28),
                         const SizedBox(width: 10),
-                        const Text(
-                          'Al-Tilawa',
+                        /*const Text(
+                          'التلاوه',
                           style: TextStyle(
                             fontFamily: 'Tajawal',
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                             color: primaryGreen,
                           ),
-                        ),
+                        ),*/
                         const Spacer(),
-                        IconButton(
-                          onPressed: () {},
-                          icon: const Icon(Icons.search_rounded),
-                        ),
+                      
                       ],
                     ),
                   ),
@@ -153,7 +167,7 @@ class SelectSoraPage extends StatelessWidget {
               child: Row(
                 children: const [
                   Text(
-                    'Surah',
+                    'سورة',
                     style: TextStyle(
                       fontFamily: 'Tajawal',
                       fontSize: 20,
@@ -163,7 +177,7 @@ class SelectSoraPage extends StatelessWidget {
                   ),
                   Spacer(),
                   Text(
-                    'Ayat',
+                    'آيات',
                     style: TextStyle(
                       fontFamily: 'Tajawal',
                       fontSize: 20,
