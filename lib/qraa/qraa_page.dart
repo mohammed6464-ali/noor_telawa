@@ -4,13 +4,23 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_application_noor_telawa/qraa/select_sora_to_listen.dart';
 
 // ================= PAGE =================
-class SelectReaderPage extends StatelessWidget {
+class SelectReaderPage extends StatefulWidget {
   const SelectReaderPage({super.key});
 
   // ===== COLORS =====
   static const Color primaryGreen = Color(0xFF1F4F4A);
   static const Color pageBg = Color(0xFFF6F6F6);
 
+  @override
+  State<SelectReaderPage> createState() => _SelectReaderPageState();
+}
+
+class _SelectReaderPageState extends State<SelectReaderPage> {
+  static const Color primaryGreen = Color(0xFF1F4F4A);
+  static const Color pageBg = Color(0xFFF6F6F6);
+
+  final TextEditingController _searchCtrl = TextEditingController();
+  String searchText = '';
   // ================= API =================
   Future<List<dynamic>> fetchReciters() async {
     final res = await http.get(
@@ -46,7 +56,7 @@ class SelectReaderPage extends StatelessWidget {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        backgroundColor: pageBg,
+        backgroundColor: SelectReaderPage.pageBg,
         body: SafeArea(
           child: Column(
             children: [
@@ -55,8 +65,10 @@ class SelectReaderPage extends StatelessWidget {
                 height: 300,
                 child: Stack(
                   children: [
-                    Positioned.fill(child: Container(color: pageBg)),
-      
+                    Positioned.fill(
+                      child: Container(color: SelectReaderPage.pageBg),
+                    ),
+
                     Positioned(
                       top: -50,
                       left: -40,
@@ -69,17 +81,14 @@ class SelectReaderPage extends StatelessWidget {
                             height: 190,
                             decoration: const BoxDecoration(
                               gradient: LinearGradient(
-                                colors: [
-                                  Color(0xFF1F4F4A),
-                                  Color(0xFF9CD6A0),
-                                ],
+                                colors: [Color(0xFF1F4F4A), Color(0xFF9CD6A0)],
                               ),
                             ),
                           ),
                         ),
                       ),
                     ),
-      
+
                     Positioned(
                       top: 20,
                       left: -40,
@@ -92,30 +101,27 @@ class SelectReaderPage extends StatelessWidget {
                             height: 160,
                             decoration: const BoxDecoration(
                               gradient: LinearGradient(
-                                colors: [
-                                  Color(0xFF375F4E),
-                                  Color(0xFFBFE8C3),
-                                ],
+                                colors: [Color(0xFF375F4E), Color(0xFFBFE8C3)],
                               ),
                             ),
                           ),
                         ),
                       ),
                     ),
-        Positioned(
-          top: 16,
-          left: 16,
-          child: IconButton(
-            icon: Transform.rotate(
-    angle: 3.1416,
-    child: const Icon(
-      Icons.arrow_back_ios_new,
-      color: primaryGreen,
-    ),
-  ),
-            onPressed: () => Navigator.pop(context),
-          ),
-        ),
+                    Positioned(
+                      top: 16,
+                      left: 16,
+                      child: IconButton(
+                        icon: Transform.rotate(
+                          angle: 3.1416,
+                          child: const Icon(
+                            Icons.arrow_back_ios_new,
+                            color: SelectReaderPage.primaryGreen,
+                          ),
+                        ),
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                    ),
                     Positioned(
                       left: 18,
                       right: 18,
@@ -126,12 +132,9 @@ class SelectReaderPage extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(22),
                           gradient: const LinearGradient(
-                            colors: [
-                              Color(0xFF2E5B48),
-                              Color(0xFF9CD6A0),
-                            ],
+                            colors: [Color(0xFF2E5B48), Color(0xFF9CD6A0)],
                           ),
-                          
+
                           boxShadow: [
                             BoxShadow(
                               color: Colors.black.withOpacity(0.1),
@@ -168,9 +171,65 @@ class SelectReaderPage extends StatelessWidget {
                   ],
                 ),
               ),
-      
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Container(
+                  height: 54,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(30),
+                    boxShadow: [
+                      BoxShadow(
+                        color: primaryGreen.withOpacity(0.12),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.search, color: primaryGreen),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: TextField(
+                          controller: _searchCtrl,
+                          onChanged: (v) {
+                            setState(() => searchText = v.trim());
+                          },
+                          decoration: const InputDecoration(
+                            hintText: 'ابحث عن القارئ...',
+                            hintStyle: TextStyle(
+                              fontFamily: 'Tajawal',
+                              color: Colors.black38,
+                            ),
+                            border: InputBorder.none,
+                          ),
+                          style: const TextStyle(
+                            fontFamily: 'Tajawal',
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                      if (searchText.isNotEmpty)
+                        GestureDetector(
+                          onTap: () {
+                            _searchCtrl.clear();
+                            setState(() => searchText = '');
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            color: Colors.black45,
+                            size: 20,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+
               const SizedBox(height: 12),
-      
+
               // ================= LIST =================
               Expanded(
                 child: FutureBuilder<List<dynamic>>(
@@ -196,35 +255,40 @@ class SelectReaderPage extends StatelessWidget {
                         ),
                       );
                     }
-      
-                    final reciters = snapshot.data!;
-      
+
+                    final reciters = snapshot.data!.where((r) {
+                      final name = (r['name'] ?? '').toString();
+                      return name.contains(searchText);
+                    }).toList();
+
                     return ListView.builder(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       itemCount: reciters.length,
                       itemBuilder: (context, index) {
                         final r = reciters[index];
-      
+
                         // ✅ حماية لو moshaf فاضي
                         final List<dynamic> moshafList =
                             (r['moshaf'] as List<dynamic>? ?? []);
                         if (moshafList.isEmpty) {
                           return const SizedBox.shrink();
                         }
-      
+
                         // ناخد أول مصحف (مرتل غالبًا)
                         final moshaf = moshafList[0];
-      
-                        final String server = (moshaf['server'] ?? '').toString();
-                        final List<int> surahList =
-                            _parseSurahList(moshaf['surah_list']);
-      
+
+                        final String server = (moshaf['server'] ?? '')
+                            .toString();
+                        final List<int> surahList = _parseSurahList(
+                          moshaf['surah_list'],
+                        );
+
                         return InkWell(
                           borderRadius: BorderRadius.circular(14),
                           onTap: () {
                             // ✅ لو server فاضي أو surahList فاضية، منفتحش
                             if (server.isEmpty || surahList.isEmpty) return;
-      
+
                             Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -259,11 +323,7 @@ class ReaderTile extends StatelessWidget {
   final String name;
   final int index;
 
-  const ReaderTile({
-    super.key,
-    required this.name,
-    required this.index,
-  });
+  const ReaderTile({super.key, required this.name, required this.index});
 
   static const Color primaryGreen = Color(0xFF1F4F4A);
 

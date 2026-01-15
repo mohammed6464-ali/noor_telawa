@@ -4,8 +4,8 @@ import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
 import '../models/surah_model.dart';
 import '../services/quran_service.dart';
 
-class SelectSoraListenPage extends StatelessWidget {
-  final String readerId;     // server URL
+class SelectSoraListenPage extends StatefulWidget {
+  final String readerId; // server URL
   final String readerName;
   final List<int> surahList; // 👈 الجديد
 
@@ -21,9 +21,19 @@ class SelectSoraListenPage extends StatelessWidget {
   static const Color pageBg = Color(0xFFF6F6F6);
 
   @override
+  State<SelectSoraListenPage> createState() => _SelectSoraListenPageState();
+}
+
+class _SelectSoraListenPageState extends State<SelectSoraListenPage> {
+  static const Color primaryGreen = Color(0xFF1F4F4A);
+  static const Color pageBg = Color(0xFFF6F6F6);
+
+  final TextEditingController _searchCtrl = TextEditingController();
+  String searchText = '';
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: pageBg,
+      backgroundColor: SelectSoraListenPage.pageBg,
       body: SafeArea(
         child: Column(
           children: [
@@ -32,7 +42,9 @@ class SelectSoraListenPage extends StatelessWidget {
               height: 320,
               child: Stack(
                 children: [
-                  Positioned.fill(child: Container(color: pageBg)),
+                  Positioned.fill(
+                    child: Container(color: SelectSoraListenPage.pageBg),
+                  ),
 
                   Positioned(
                     top: -50,
@@ -46,10 +58,7 @@ class SelectSoraListenPage extends StatelessWidget {
                           height: 190,
                           decoration: const BoxDecoration(
                             gradient: LinearGradient(
-                              colors: [
-                                Color(0xFF1F4F4A),
-                                Color(0xFF9CD6A0),
-                              ],
+                              colors: [Color(0xFF1F4F4A), Color(0xFF9CD6A0)],
                             ),
                           ),
                         ),
@@ -69,28 +78,25 @@ class SelectSoraListenPage extends StatelessWidget {
                           height: 160,
                           decoration: const BoxDecoration(
                             gradient: LinearGradient(
-                              colors: [
-                                Color(0xFF375F4E),
-                                Color(0xFFBFE8C3),
-                              ],
+                              colors: [Color(0xFF375F4E), Color(0xFFBFE8C3)],
                             ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                    // ⬅️ سهم الرجوع
-      Positioned(
-        top: 16,
-        left: 16,
-        child: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            color: primaryGreen,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
-      ),
+                  // ⬅️ سهم الرجوع
+                  Positioned(
+                    top: 16,
+                    left: 16,
+                    child: IconButton(
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new,
+                        color: SelectSoraListenPage.primaryGreen,
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ),
 
                   Positioned(
                     left: 18,
@@ -102,10 +108,7 @@ class SelectSoraListenPage extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(22),
                         gradient: const LinearGradient(
-                          colors: [
-                            Color(0xFF2E5B48),
-                            Color(0xFF9CD6A0),
-                          ],
+                          colors: [Color(0xFF2E5B48), Color(0xFF9CD6A0)],
                         ),
                       ),
                       child: Column(
@@ -122,7 +125,7 @@ class SelectSoraListenPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            'بصوت $readerName',
+                            'بصوت ${widget.readerName}',
                             style: const TextStyle(
                               fontFamily: 'Tajawal',
                               fontSize: 18,
@@ -136,6 +139,74 @@ class SelectSoraListenPage extends StatelessWidget {
                 ],
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Directionality(
+                textDirection: TextDirection.rtl, // 👈 المهم
+                child: Container(
+                  height: 54,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(30),
+                    boxShadow: [
+                      BoxShadow(
+                        color: primaryGreen.withOpacity(0.12),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      // 🔍 أيقونة البحث (يمين)
+                      const Icon(Icons.search, color: primaryGreen),
+                      const SizedBox(width: 10),
+
+                      // ✏️ حقل الإدخال
+                      Expanded(
+                        child: TextField(
+                          controller: _searchCtrl,
+                          textAlign: TextAlign.right,
+                          onChanged: (v) {
+                            setState(() => searchText = v.trim());
+                          },
+                          decoration: const InputDecoration(
+                            hintText: 'ابحث عن السورة...',
+                            hintStyle: TextStyle(
+                              fontFamily: 'Tajawal',
+                              color: Colors.black38,
+                            ),
+                            border: InputBorder.none,
+                          ),
+                          style: const TextStyle(
+                            fontFamily: 'Tajawal',
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+
+                      // ❌ زر المسح (يبقى شمال)
+                      if (searchText.isNotEmpty)
+                        GestureDetector(
+                          onTap: () {
+                            _searchCtrl.clear();
+                            setState(() => searchText = '');
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            size: 20,
+                            color: Colors.black45,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            const SizedBox(height: 16),
 
             const SizedBox(height: 12),
 
@@ -162,7 +233,19 @@ class SelectSoraListenPage extends StatelessWidget {
                   // ✅ الفلترة هنا
                   final filteredSurahs = allSurahs.where((s) {
                     final surahNumber = allSurahs.indexOf(s) + 1;
-                    return surahList.contains(surahNumber);
+
+                    final matchesReader = widget.surahList.contains(
+                      surahNumber,
+                    );
+
+                    final matchesSearch =
+                        s.titleAr.contains(searchText) ||
+                        s.titleEn.toLowerCase().contains(
+                          searchText.toLowerCase(),
+                        ) ||
+                        surahNumber.toString().contains(searchText);
+
+                    return matchesReader && matchesSearch;
                   }).toList();
 
                   return ListView.builder(
@@ -180,11 +263,10 @@ class SelectSoraListenPage extends StatelessWidget {
                             context,
                             MaterialPageRoute(
                               builder: (_) => SurahListenPage(
-                                surahIndex: surahNumber,
+                                surahNumber: surahNumber,
                                 surahName: s.titleAr,
-                                ayatCount: s.count, 
-                                readerId: readerId,   // server
-                                readerName: readerName,
+                                readerId: widget.readerId,
+                                readerName: widget.readerName,
                               ),
                             ),
                           );

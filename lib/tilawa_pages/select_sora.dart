@@ -1,25 +1,49 @@
 // ignore_for_file: unused_import
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_application_noor_telawa/bottom_navi.dart';
 import 'package:flutter_application_noor_telawa/home_page.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/telawa_page.dart';
 import '../../models/surah_model.dart';
 import '../../services/quran_service.dart';
 
-class SelectSoraPage extends StatelessWidget {
+class SelectSoraPage extends StatefulWidget {
   const SelectSoraPage({super.key});
 
   // ===== COLORS =====
   static const Color primaryGreen = Color(0xFF1F4F4A);
   static const Color pageBg = Color(0xFFF6F6F6);
 
+  @override
+  State<SelectSoraPage> createState() => _SelectSoraPageState();
+}
+
+class _SelectSoraPageState extends State<SelectSoraPage> {
+  static const Color primaryGreen = Color(0xFF1F4F4A);
+  static const Color pageBg = Color(0xFFF6F6F6);
+
+  final TextEditingController _searchCtrl = TextEditingController();
+  String searchText = '';
   final String appIcon = 'assets/icon/icon.png';
+
+  int getFirstPageOfSurah(int surahNumber, List<dynamic> pageData) {
+    for (int i = 0; i < pageData.length; i++) {
+      for (final range in pageData[i]) {
+        if (range['surah'] == surahNumber) {
+          return i + 1; // page number
+        }
+      }
+    }
+    return 1;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: pageBg,
+      backgroundColor: SelectSoraPage.pageBg,
       body: SafeArea(
         child: Column(
           children: [
@@ -28,7 +52,9 @@ class SelectSoraPage extends StatelessWidget {
               height: 320,
               child: Stack(
                 children: [
-                  Positioned.fill(child: Container(color: pageBg)),
+                  Positioned.fill(
+                    child: Container(color: SelectSoraPage.pageBg),
+                  ),
 
                   // موجة 1
                   Positioned(
@@ -79,22 +105,20 @@ class SelectSoraPage extends StatelessWidget {
                     right: 18,
                     child: Row(
                       children: [
-                          IconButton(
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            color: primaryGreen,
-          ),
-          onPressed: () {
-            Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => MainBottomNavPage(
-
-        ),
-      ),
-    );
-          }
-        ),
+                        IconButton(
+                          icon: const Icon(
+                            Icons.arrow_back_ios_new,
+                            color: SelectSoraPage.primaryGreen,
+                          ),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => MainBottomNavPage(),
+                              ),
+                            );
+                          },
+                        ),
                         //Image.asset(appIcon, width: 28),
                         const SizedBox(width: 10),
                         /*const Text(
@@ -107,7 +131,6 @@ class SelectSoraPage extends StatelessWidget {
                           ),
                         ),*/
                         const Spacer(),
-                      
                       ],
                     ),
                   ),
@@ -161,6 +184,72 @@ class SelectSoraPage extends StatelessWidget {
                 ],
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Directionality(
+                textDirection: TextDirection.rtl, // 👈 المهم
+                child: Container(
+                  height: 54,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(30),
+                    boxShadow: [
+                      BoxShadow(
+                        color: primaryGreen.withOpacity(0.12),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      // 🔍 أيقونة البحث (يمين)
+                      const Icon(Icons.search, color: primaryGreen),
+                      const SizedBox(width: 10),
+
+                      // ✏️ حقل الإدخال
+                      Expanded(
+                        child: TextField(
+                          controller: _searchCtrl,
+                          textAlign: TextAlign.right,
+                          onChanged: (v) {
+                            setState(() => searchText = v.trim());
+                          },
+                          decoration: const InputDecoration(
+                            hintText: 'ابحث عن السورة...',
+                            hintStyle: TextStyle(
+                              fontFamily: 'Tajawal',
+                              color: Colors.black38,
+                            ),
+                            border: InputBorder.none,
+                          ),
+                          style: const TextStyle(
+                            fontFamily: 'Tajawal',
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+
+                      // ❌ زر المسح (يبقى شمال)
+                      if (searchText.isNotEmpty)
+                        GestureDetector(
+                          onTap: () {
+                            _searchCtrl.clear();
+                            setState(() => searchText = '');
+                          },
+                          child: const Icon(
+                            Icons.close,
+                            size: 20,
+                            color: Colors.black45,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
 
             const SizedBox(height: 12),
 
@@ -185,7 +274,7 @@ class SelectSoraPage extends StatelessWidget {
                       fontFamily: 'Tajawal',
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
-                      color: primaryGreen,
+                      color: SelectSoraPage.primaryGreen,
                     ),
                   ),
                 ],
@@ -205,33 +294,52 @@ class SelectSoraPage extends StatelessWidget {
 
                   final surahs = snapshot.data!;
 
+                  final filteredSurahs = surahs.where((s) {
+                    if (searchText.isEmpty) return true;
+
+                    return s.titleAr.contains(searchText) ||
+                        s.titleEn.toLowerCase().contains(
+                          searchText.toLowerCase(),
+                        );
+                  }).toList();
+
                   return ListView.builder(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    itemCount: surahs.length,
+                    itemCount: filteredSurahs.length,
                     itemBuilder: (context, index) {
-                      final s = surahs[index];
-                      return InkWell(
-  borderRadius: BorderRadius.circular(14),
-  onTap: () {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => SurahReadPage(
-          surahIndex: index + 1,   // مهم
-          surahName: s.titleAr,    // اسم السورة
-          ayatCount: s.count,      // عدد الآيات
-        ),
-      ),
-    );
-  },
-  child: SurahTile(
-    latin: s.titleEn,
-    arabic: s.titleAr,
-    ayat: s.count,
-    index: index + 1,
-  ),
-);
+                      final s = filteredSurahs[index];
 
+                      return InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () async {
+                          final raw = await rootBundle.loadString(
+                            'assets/quran/quran_pages.json',
+                          );
+                          final pageData = json.decode(raw);
+
+                          final firstPage = getFirstPageOfSurah(
+                            index + 1,
+                            pageData,
+                          );
+
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => SurahReadPage(
+                                surahNumber: index + 1, // رقم السورة
+                                surahName: s.titleAr, // اسم السورة
+                              ),
+                            ),
+                          );
+                        },
+
+                        child: SurahTile(
+                          latin: s.titleEn,
+                          arabic: s.titleAr,
+                          ayat: s.count,
+                          index: index + 1,
+                        ),
+                      );
                     },
                   );
                 },
@@ -335,11 +443,17 @@ class _WaveClipper1 extends CustomClipper<Path> {
     final p = Path();
     p.lineTo(0, size.height * .55);
     p.quadraticBezierTo(
-        size.width * .25, size.height * .40,
-        size.width * .5, size.height * .55);
+      size.width * .25,
+      size.height * .40,
+      size.width * .5,
+      size.height * .55,
+    );
     p.quadraticBezierTo(
-        size.width * .75, size.height * .70,
-        size.width, size.height * .52);
+      size.width * .75,
+      size.height * .70,
+      size.width,
+      size.height * .52,
+    );
     p.lineTo(size.width, 0);
     p.close();
     return p;
@@ -355,11 +469,17 @@ class _WaveClipper2 extends CustomClipper<Path> {
     final p = Path();
     p.lineTo(0, size.height * .60);
     p.quadraticBezierTo(
-        size.width * .30, size.height * .78,
-        size.width * .58, size.height * .62);
+      size.width * .30,
+      size.height * .78,
+      size.width * .58,
+      size.height * .62,
+    );
     p.quadraticBezierTo(
-        size.width * .82, size.height * .48,
-        size.width, size.height * .62);
+      size.width * .82,
+      size.height * .48,
+      size.width,
+      size.height * .62,
+    );
     p.lineTo(size.width, 0);
     p.close();
     return p;
