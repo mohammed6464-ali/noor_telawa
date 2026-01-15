@@ -27,6 +27,9 @@ class _SurahListenPageState extends State<SurahListenPage> {
 
   bool loading = true;
   bool showBottomBar = true;
+  
+  // ✅ لمتابعة الصفحة الحالية للتحكم في ظهور البسملة
+  int _currentPageIndex = 0;
 
   // ✅ السرعة (كاملة)
   double playbackSpeed = 1.0;
@@ -53,14 +56,13 @@ class _SurahListenPageState extends State<SurahListenPage> {
     _loadAll();
     _loadAudio();
 
-    // ✅ لما السورة تخلص: يقف ويرجع للبداية (ومش يفضل شغال)
+    // ✅ لما السورة تخلص: يقف ويرجع للبداية
     _player.playerStateStream.listen((state) async {
       if (state.processingState == ProcessingState.completed) {
         await _player.pause();
         await _player.seek(Duration.zero);
-        // ✅ تثبيت السرعة بعد الرجوع للبداية
         await _player.setSpeed(playbackSpeed);
-        setState(() {});
+        if (mounted) setState(() {});
       }
     });
   }
@@ -77,7 +79,7 @@ class _SurahListenPageState extends State<SurahListenPage> {
     await _loadSurahText();
     await _loadPages();
     surahPages = _getSurahPages();
-    setState(() => loading = false);
+    if (mounted) setState(() => loading = false);
   }
 
   // ================= AUDIO =================
@@ -87,14 +89,10 @@ class _SurahListenPageState extends State<SurahListenPage> {
   }
 
   Future<void> _loadAudio() async {
-    // ✅ الأفضل كمان: Uri
     await _player.setUrl(_audioUrl());
-
-    // ✅ أول ما يحمل: طبّق السرعة الحالية
     await _player.setSpeed(playbackSpeed);
   }
 
-  // ✅ تشغيل مع تطبيق السرعة (علشان أي Play يشتغل بالسرعة المختارة)
   Future<void> _playWithSpeed() async {
     await _player.setSpeed(playbackSpeed);
     await _player.play();
@@ -111,7 +109,6 @@ class _SurahListenPageState extends State<SurahListenPage> {
       }
     }
 
-    // إزالة البسملة من أول آية
     if (widget.surahNumber != 1 && widget.surahNumber != 9) {
       final firstAyah = surahText[1];
       if (firstAyah != null) {
@@ -158,8 +155,9 @@ class _SurahListenPageState extends State<SurahListenPage> {
     }
   }
 
-  // ================= BUILD PAGE (نفس صفحة التلاوة) =================
-  Widget buildMushafPage(List<dynamic> pageRanges) {
+  // ================= BUILD PAGE =================
+  // ✅ أضفنا bool isFirstPageOfSurah للتحكم في البسملة
+  Widget buildMushafPage(List<dynamic> pageRanges, bool isFirstPageOfSurah) {
     final spans = <InlineSpan>[];
 
     for (final range in pageRanges) {
@@ -210,6 +208,7 @@ class _SurahListenPageState extends State<SurahListenPage> {
               Padding(
                 padding: const EdgeInsets.all(20),
                 child: Container(
+                  width: double.infinity,
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(22),
@@ -237,15 +236,20 @@ class _SurahListenPageState extends State<SurahListenPage> {
                           color: Colors.white70,
                         ),
                       ),
-                      const SizedBox(height: 10),
-                      if (widget.surahNumber != 9)
-                        const Text(
-                          '﷽',
-                          style: TextStyle(
-                            fontFamily: 'AmiriQuran',
-                            fontSize: 25,
-                            color: Colors.white,
-                          ),
+                      // ✅ منطق إخفاء البسملة: تظهر فقط في الصفحة الأولى للسورة وبشرط ألا تكون سورة التوبة
+                      if (widget.surahNumber != 9 && isFirstPageOfSurah)
+                        const Column(
+                          children: [
+                            SizedBox(height: 10),
+                            Text(
+                              '﷽',
+                              style: TextStyle(
+                                fontFamily: 'AmiriQuran',
+                                fontSize: 25,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ],
                         ),
                     ],
                   ),
@@ -256,7 +260,7 @@ class _SurahListenPageState extends State<SurahListenPage> {
 
               // ================= TEXT =================
               Expanded(
-                child: Padding(
+                child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: RichText(
                     textDirection: TextDirection.rtl,
@@ -283,20 +287,15 @@ class _SurahListenPageState extends State<SurahListenPage> {
           stream: _player.durationStream,
           builder: (context, durSnap) {
             final duration = durSnap.data;
-
             final totalMs = (duration?.inMilliseconds ?? 0);
             final posMs = position.inMilliseconds;
-
             final max = totalMs > 0 ? totalMs.toDouble() : 1.0;
-
-            // ✅ لو بنسحب بإيدنا متحدثش القيمة من الستريم
             final value = _isDragging
                 ? null
                 : (totalMs > 0 ? posMs.clamp(0, totalMs).toDouble() : 0.0);
 
             final leftText = _formatDuration(position);
-            final rightText =
-                duration == null ? '--:--' : _formatDuration(duration);
+            final rightText = duration == null ? '--:--' : _formatDuration(duration);
 
             return Column(
               children: [
@@ -306,41 +305,28 @@ class _SurahListenPageState extends State<SurahListenPage> {
                   value: value ?? (totalMs > 0 ? posMs.clamp(0, totalMs).toDouble() : 0.0),
                   activeColor: primaryGreen,
                   inactiveColor: primaryGreen.withOpacity(0.25),
-
                   onChangeStart: (_) async {
                     _isDragging = true;
-                    // ✅ مش لازم نوقف تشغيل دايمًا، لكن ده يقلل التهنيج
                     await _player.pause();
                     setState(() {});
                   },
-
                   onChanged: (v) async {
-                    // ✅ Seek خفيف
                     await _player.seek(Duration(milliseconds: v.toInt()));
                   },
-
                   onChangeEnd: (_) async {
                     _isDragging = false;
-                    // ✅ ثبّت السرعة بعد السحب + كمّل تشغيل
                     await _player.setSpeed(playbackSpeed);
                     await _player.play();
                     setState(() {});
                   },
                 ),
-
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        leftText,
-                        style: const TextStyle(fontSize: 12, color: primaryGreen),
-                      ),
-                      Text(
-                        rightText,
-                        style: const TextStyle(fontSize: 12, color: primaryGreen),
-                      ),
+                      Text(leftText, style: const TextStyle(fontSize: 12, color: primaryGreen)),
+                      Text(rightText, style: const TextStyle(fontSize: 12, color: primaryGreen)),
                     ],
                   ),
                 ),
@@ -357,7 +343,7 @@ class _SurahListenPageState extends State<SurahListenPage> {
   Widget build(BuildContext context) {
     if (loading) {
       return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+        body: Center(child: CircularProgressIndicator(color: primaryGreen)),
       );
     }
 
@@ -370,7 +356,12 @@ class _SurahListenPageState extends State<SurahListenPage> {
               controller: _pageController,
               reverse: true,
               itemCount: surahPages.length,
-              itemBuilder: (_, i) => buildMushafPage(surahPages[i]),
+              onPageChanged: (index) {
+                setState(() {
+                  _currentPageIndex = index;
+                });
+              },
+              itemBuilder: (_, i) => buildMushafPage(surahPages[i], i == 0),
             ),
 
             // ================= BOTTOM BAR =================
@@ -411,7 +402,6 @@ class _SurahListenPageState extends State<SurahListenPage> {
                           stream: _player.playingStream,
                           builder: (_, snap) {
                             final playing = snap.data ?? false;
-
                             return IconButton(
                               icon: Icon(
                                 playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
@@ -419,11 +409,8 @@ class _SurahListenPageState extends State<SurahListenPage> {
                                 color: primaryGreen,
                               ),
                               onPressed: () async {
-                                final completed =
-                                    _player.processingState == ProcessingState.completed;
-
+                                final completed = _player.processingState == ProcessingState.completed;
                                 if (completed) {
-                                  // ✅ لو خلصت: شغّل من الأول وبنفس السرعة
                                   await _player.seek(Duration.zero);
                                   await _playWithSpeed();
                                 } else if (playing) {
@@ -436,7 +423,6 @@ class _SurahListenPageState extends State<SurahListenPage> {
                           },
                         ),
 
-                        // ✅ رجوع السرعة بالكامل + تطبيق فوري حتى لو شغّال
                         DropdownButton<double>(
                           value: playbackSpeed,
                           underline: const SizedBox(),
@@ -449,8 +435,6 @@ class _SurahListenPageState extends State<SurahListenPage> {
                           onChanged: (v) async {
                             if (v == null) return;
                             setState(() => playbackSpeed = v);
-
-                            // ✅ تطبق فورًا على المشغل
                             await _player.setSpeed(v);
                           },
                         ),
