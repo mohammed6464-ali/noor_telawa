@@ -1,4 +1,9 @@
+// ignore_for_file: unused_import
+
 import 'package:flutter/material.dart';
+
+import 'package:flutter_application_noor_telawa/hasn_muslim/list_hadieth.dart';
+import 'package:flutter_application_noor_telawa/hasn_muslim/list_hesn.dart';
 import 'package:flutter_application_noor_telawa/qraa/qraa_page.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
 
@@ -114,10 +119,17 @@ class QuranHomePage extends StatelessWidget {
                           Expanded(
                             child: _BigCard(
                               dark: false,
-                              title: 'أحكام التجويد',
-                              subtitle: 'تعرّف على الأحكام قبل الترتيل',
+                              title: 'السنه النبوية ',
+                              subtitle: 'تعرف علي الأحاديث والأذكار',
                               iconAsset: iconTajweed,
-                              onTap: () {},
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => HesnMuslim(),
+                                  ),
+                                );
+                              },
                             ),
                           ),
                           const SizedBox(width: 14),
@@ -129,11 +141,11 @@ class QuranHomePage extends StatelessWidget {
                               iconAsset: iconReaders,
                               onTap: () {
                                 Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const SelectReaderPage(),
-      ),
-    );
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const SelectReaderPage(),
+                                  ),
+                                );
                               },
                             ),
                           ),
@@ -161,48 +173,51 @@ class _SurahCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
-        child: Container(
-          height: 62,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.12),
-                blurRadius: 14,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.menu_book_rounded, color: primaryGreen),
-              const Spacer(),
-              const Text(
-                'سورة الفاتحة',
-                style: TextStyle(
-                  fontFamily: 'Tajawal',
-                  fontSize: 20,
-                  fontWeight: FontWeight.w800,
-                  color: primaryGreen,
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Container(
+            height: 62,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.12),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                'آية (3)',
-                style: TextStyle(
-                  fontFamily: 'Tajawal',
-                  fontSize: 14,
-                  color: primaryGreen.withOpacity(0.9),
+              ],
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.menu_book_rounded, color: primaryGreen),
+                const Spacer(),
+                const Text(
+                  'سورة الفاتحة',
+                  style: TextStyle(
+                    fontFamily: 'Tajawal',
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: primaryGreen,
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 12),
+                Text(
+                  'آية (3)',
+                  style: TextStyle(
+                    fontFamily: 'Tajawal',
+                    fontSize: 14,
+                    color: primaryGreen.withOpacity(0.9),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -235,66 +250,69 @@ class _BigCard extends StatelessWidget {
     final titleColor = dark ? Colors.white : primaryGreen;
     final subColor = dark ? Colors.white70 : subTextColor;
 
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
-        child: Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(22),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.10),
-                blurRadius: 14,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // أيقونة أوضح ومتوازنة
-              Image.asset(
-                iconAsset,
-                width: 46,
-                height: 46,
-                color: dark ? Colors.white : null,
-              ),
+    return Directionality(
+      textDirection: TextDirection.rtl, // ✅ الحل
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(22),
+          child: Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(22),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.10),
+                  blurRadius: 14,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // أيقونة أوضح ومتوازنة
+                Image.asset(
+                  iconAsset,
+                  width: 46,
+                  height: 46,
+                  color: dark ? Colors.white : null,
+                ),
 
-              const Spacer(),
+                const Spacer(),
 
-              Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  title,
-                  style: TextStyle(
-                    fontFamily: 'Tajawal',
-                    fontSize: 21,
-                    fontWeight: FontWeight.w800,
-                    color: titleColor,
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    title,
+                    style: TextStyle(
+                      fontFamily: 'Tajawal',
+                      fontSize: 21,
+                      fontWeight: FontWeight.w800,
+                      color: titleColor,
+                    ),
                   ),
                 ),
-              ),
 
-              const SizedBox(height: 6),
+                const SizedBox(height: 6),
 
-              Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  subtitle,
-                  textAlign: TextAlign.right,
-                  style: TextStyle(
-                    fontFamily: 'Tajawal',
-                    fontSize: 14,
-                    color: subColor,
-                    height: 1.4,
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    subtitle,
+                    textAlign: TextAlign.right,
+                    style: TextStyle(
+                      fontFamily: 'Tajawal',
+                      fontSize: 14,
+                      color: subColor,
+                      height: 1.4,
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

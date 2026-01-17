@@ -15,7 +15,7 @@ class AppTheme {
     colorScheme: ColorScheme.light(
       primary: primaryGreen,
       secondary: lightGreen,
-      background: const Color(0xFFF6F6F6),
+      surface: const Color(0xFFF6F6F6),
     ),
 
     appBarTheme: const AppBarTheme(
@@ -37,7 +37,7 @@ class AppTheme {
     colorScheme: ColorScheme.dark(
       primary: primaryGreen,
       secondary: lightGreen,
-      background: const Color(0xFF121212),
+      surface: const Color(0xFF121212),
     ),
 
     appBarTheme: const AppBarTheme(

@@ -50,5 +50,8 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>NSMicrophoneUsageDescription</key>
+    <string>نحتاج الميكروفون لتسجيل التلاوة</string>
+
 </dict>
 </plist>

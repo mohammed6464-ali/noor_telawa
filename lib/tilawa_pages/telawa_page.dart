@@ -1,3 +1,5 @@
+// ignore_for_file: unused_field
+
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -20,18 +22,12 @@ class SurahReadPage extends StatefulWidget {
 class _SurahReadPageState extends State<SurahReadPage> {
   bool loading = true;
   bool showBottomBar = true;
-  
-  // التحكم في الصفحات
+
   late PageController _pageController;
   int _currentPageIndex = 0;
 
-  /// كل آيات السورة
   final Map<int, String> surahText = {};
-
-  /// صفحات المصحف كاملة
   late List<List<dynamic>> mushafPages;
-
-  /// صفحات السورة فقط
   late List<List<dynamic>> surahPages;
 
   // ================= COLORS =================
@@ -61,13 +57,10 @@ class _SurahReadPageState extends State<SurahReadPage> {
   Future<void> _loadAll() async {
     await _loadSurahText();
     await _loadPages();
-
     surahPages = _getSurahPages();
 
     if (mounted) {
-      setState(() {
-        loading = false;
-      });
+      setState(() => loading = false);
     }
   }
 
@@ -82,7 +75,6 @@ class _SurahReadPageState extends State<SurahReadPage> {
       }
     }
 
-    // إزالة البسملة من نص الآية الأولى برمجياً لأننا نعرضها في الكارت العلوي
     if (widget.surahNumber != 1 && widget.surahNumber != 9) {
       final firstAyah = surahText[1];
       if (firstAyah != null) {
@@ -105,20 +97,14 @@ class _SurahReadPageState extends State<SurahReadPage> {
   // ================= FILTER SURAH PAGES =================
   List<List<dynamic>> _getSurahPages() {
     return mushafPages.where((page) {
-      return page.any(
-        (range) => range['surah'] == widget.surahNumber,
-      );
+      return page.any((range) => range['surah'] == widget.surahNumber);
     }).toList();
   }
 
   // ================= HELPERS =================
   String toArabicNumber(int number) {
     const arabic = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    return number
-        .toString()
-        .split('')
-        .map((e) => arabic[int.parse(e)])
-        .join();
+    return number.toString().split('').map((e) => arabic[int.parse(e)]).join();
   }
 
   TextSpan _span(String text, Color color) {
@@ -158,17 +144,14 @@ class _SurahReadPageState extends State<SurahReadPage> {
     return spans;
   }
 
-  // ================= BUILD PAGE CONTENT =================
+  // ================= BUILD PAGE =================
   Widget buildMushafPage(List<dynamic> pageRanges, bool isFirstPageOfSurah) {
     final spans = <InlineSpan>[];
 
     for (final range in pageRanges) {
       if (range['surah'] != widget.surahNumber) continue;
 
-      final start = range['start'];
-      final end = range['end'];
-
-      for (int ayah = start; ayah <= end; ayah++) {
+      for (int ayah = range['start']; ayah <= range['end']; ayah++) {
         final text = surahText[ayah];
         if (text == null || text.isEmpty) continue;
 
@@ -187,71 +170,76 @@ class _SurahReadPageState extends State<SurahReadPage> {
     }
 
     return GestureDetector(
-      behavior: HitTestBehavior.translucent,
       onTap: () => setState(() => showBottomBar = !showBottomBar),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Container(
-          decoration: BoxDecoration(
-            color: const Color(0xFFFDFBF7),
-            borderRadius: BorderRadius.circular(18),
-          ),
-          child: Column(
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: 2.75 / 5.1,
+          child: Stack(
             children: [
-              // ================= HEADER (CARD) =================
+              if (isFirstPageOfSurah)
+  Positioned(
+    top: -8, // ⬆️ رفع بسيط لفريم أول صفحة فقط
+    left: 0,
+    right: 0,
+    bottom: 0,
+    child: Image.asset(
+      'assets/img/fream_sora_new2.png',
+      fit: BoxFit.contain,
+    ),
+  )
+else
+  Positioned.fill(
+    child: Image.asset(
+      'assets/img/fream7.png',
+      fit: BoxFit.contain,
+    ),
+  ),
+
+
               Padding(
-                padding: const EdgeInsets.all(20),
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(22),
-                    gradient: const LinearGradient(
-                      colors: [primaryGreen, lightGreen],
-                    ),
-                  ),
-                  child: Column(
-                    children: [
+                padding: EdgeInsets.fromLTRB(
+  28,
+  isFirstPageOfSurah ? 50 : 90,
+  28,
+  90,
+),
+
+
+                child: Column(
+                  children: [
+                    if (isFirstPageOfSurah) ...[
                       Text(
                         widget.surahName,
                         style: const TextStyle(
-                          fontFamily: 'Tajawal',
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          color: Colors.white,
+                          fontFamily: 'AmiriQuran',
+                          fontSize: 22,
+                          color: primaryGreen,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      // تظهر البسملة فقط في الصفحة الأولى للسورة وبشرط ألا تكون التوبة
-                      if (widget.surahNumber != 9 && isFirstPageOfSurah)
-                        const Column(
-                          children: [
-                            SizedBox(height: 10),
-                            Text(
-                              '﷽',
-                              style: TextStyle(
-                                fontFamily: 'AmiriQuran',
-                                fontSize: 25,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
+                      const SizedBox(height: 10),
+                      if (widget.surahNumber != 9)
+                        const Text(
+                          '﷽',
+                          style: TextStyle(
+                            fontFamily: 'AmiriQuran',
+                            fontSize: 26,
+                          ),
                         ),
+                      const SizedBox(height: 24),
                     ],
-                  ),
-                ),
-              ),
 
-              const SizedBox(height: 12),
-
-              // ================= TEXT AREA =================
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: RichText(
-                    textDirection: TextDirection.rtl,
-                    textAlign: TextAlign.justify,
-                    text: TextSpan(children: spans),
-                  ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        child: RichText(
+                          textDirection: TextDirection.rtl,
+                          textAlign: TextAlign.justify,
+                          text: TextSpan(children: spans),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -271,30 +259,22 @@ class _SurahReadPageState extends State<SurahReadPage> {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF6F6F6),
+      backgroundColor: const Color.fromARGB(255, 255, 253, 253),
+
       body: SafeArea(
         child: Stack(
           children: [
-            // عرض الصفحات
             PageView.builder(
               controller: _pageController,
               reverse: true,
               itemCount: surahPages.length,
-              onPageChanged: (index) {
-                setState(() {
-                  _currentPageIndex = index;
-                });
-              },
               itemBuilder: (context, index) {
-                // نمرر index == 0 للتأكد من أنها الصفحة الأولى في عرض السورة
                 return buildMushafPage(surahPages[index], index == 0);
               },
             ),
 
-            // ================= BOTTOM BAR =================
             AnimatedPositioned(
               duration: const Duration(milliseconds: 250),
-              curve: Curves.easeInOut,
               bottom: showBottomBar ? 20 : -80,
               left: 12,
               right: 12,
@@ -307,7 +287,6 @@ class _SurahReadPageState extends State<SurahReadPage> {
                     BoxShadow(
                       color: primaryGreen.withOpacity(0.15),
                       blurRadius: 12,
-                      offset: const Offset(0, 4),
                     ),
                   ],
                 ),
@@ -315,27 +294,22 @@ class _SurahReadPageState extends State<SurahReadPage> {
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     IconButton(
-                      icon: const Icon(Icons.arrow_back_ios_new,
-                          color: primaryGreen),
+                      icon: const Icon(Icons.arrow_back_ios_new),
                       onPressed: () => Navigator.pop(context),
                     ),
-                    const Icon(Icons.play_arrow_rounded, color: primaryGreen),
-                    const Text('70%', style: TextStyle(color: primaryGreen)),
-  IconButton(
-  icon: const Icon(
-    Icons.menu_book_outlined,
-    color: primaryGreen,
-  ),
-  onPressed: () {
-    openTafsirBottomSheet(
-      context: context,
-      surahNumber: widget.surahNumber,
-      surahName: widget.surahName,
-    );
-  },
-),
-
-                    const Icon(Icons.mic_none_rounded, color: primaryGreen),
+                    const Icon(Icons.play_arrow_rounded),
+                    const Text('70%'),
+                    IconButton(
+                      icon: const Icon(Icons.menu_book_outlined),
+                      onPressed: () {
+                        openTafsirBottomSheet(
+                          context: context,
+                          surahNumber: widget.surahNumber,
+                          surahName: widget.surahName,
+                        );
+                      },
+                    ),
+                    const Icon(Icons.mic_none_rounded),
                   ],
                 ),
               ),

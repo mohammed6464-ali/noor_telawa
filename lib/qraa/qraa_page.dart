@@ -1,3 +1,5 @@
+// ignore_for_file: unused_field
+
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -144,28 +146,31 @@ class _SelectReaderPageState extends State<SelectReaderPage> {
                           ],
                         ),
                         child: const Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'اختر القارئ',
-                              style: TextStyle(
-                                fontFamily: 'Tajawal',
-                                fontSize: 26,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                              ),
-                            ),
-                            SizedBox(height: 14),
-                            Text(
-                              'ابدأ رحلتك مع تلاوة عطرة',
-                              style: TextStyle(
-                                fontFamily: 'Tajawal',
-                                fontSize: 18,
-                                color: Colors.white70,
-                              ),
-                            ),
-                          ],
-                        ),
+  crossAxisAlignment: CrossAxisAlignment.center, // ✅
+  children: [
+    Text(
+      'اختر القارئ',
+      textAlign: TextAlign.center, // ✅
+      style: TextStyle(
+        fontFamily: 'Tajawal',
+        fontSize: 26,
+        fontWeight: FontWeight.w800,
+        color: Colors.white,
+      ),
+    ),
+    SizedBox(height: 14),
+    Text(
+      'ابدأ رحلتك مع تلاوة عطرة',
+      textAlign: TextAlign.center, // ✅
+      style: TextStyle(
+        fontFamily: 'Tajawal',
+        fontSize: 18,
+        color: Colors.white70,
+      ),
+    ),
+  ],
+),
+
                       ),
                     ),
                   ],

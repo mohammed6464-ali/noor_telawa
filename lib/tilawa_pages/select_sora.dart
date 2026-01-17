@@ -1,4 +1,4 @@
-// ignore_for_file: unused_import
+// ignore_for_file: unused_import, unused_local_variable, unused_field
 
 import 'dart:convert';
 
@@ -157,10 +157,11 @@ class _SelectSoraPageState extends State<SelectSoraPage> {
                         ],
                       ),
                       child: const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center, // ✅
                         children: [
                           Text(
                             'مرحبا بك',
+                            textAlign: TextAlign.center, // ✅
                             style: TextStyle(
                               fontFamily: 'Tajawal',
                               fontSize: 26,
@@ -171,6 +172,7 @@ class _SelectSoraPageState extends State<SelectSoraPage> {
                           SizedBox(height: 14),
                           Text(
                             'اختر السورة وابدأ التلاوة',
+                            textAlign: TextAlign.center, // ✅
                             style: TextStyle(
                               fontFamily: 'Tajawal',
                               fontSize: 18,

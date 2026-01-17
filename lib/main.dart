@@ -1,6 +1,7 @@
 // ignore_for_file: unused_import
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/tilawa_pages/live_recorder_page.dart';
 import 'package:provider/provider.dart';
 
 import 'package:flutter_application_noor_telawa/auth_page.dart';

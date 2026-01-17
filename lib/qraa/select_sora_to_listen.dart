@@ -1,3 +1,5 @@
+// ignore_for_file: unused_field
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_noor_telawa/qraa/sorah_listen_page.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
@@ -112,28 +114,31 @@ class _SelectSoraListenPageState extends State<SelectSoraListenPage> {
                         ),
                       ),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'الاستماع للقرآن',
-                            style: TextStyle(
-                              fontFamily: 'Tajawal',
-                              fontSize: 26,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'بصوت ${widget.readerName}',
-                            style: const TextStyle(
-                              fontFamily: 'Tajawal',
-                              fontSize: 18,
-                              color: Colors.white70,
-                            ),
-                          ),
-                        ],
-                      ),
+  crossAxisAlignment: CrossAxisAlignment.center, // ✅ في النص
+  children: [
+    const Text(
+      'الاستماع للقرآن',
+      textAlign: TextAlign.center, // ✅
+      style: TextStyle(
+        fontFamily: 'Tajawal',
+        fontSize: 26,
+        fontWeight: FontWeight.w800,
+        color: Colors.white,
+      ),
+    ),
+    const SizedBox(height: 10),
+    Text(
+      'بصوت ${widget.readerName}',
+      textAlign: TextAlign.center, // ✅
+      style: const TextStyle(
+        fontFamily: 'Tajawal',
+        fontSize: 18,
+        color: Colors.white70,
+      ),
+    ),
+  ],
+),
+
                     ),
                   ),
                 ],
