@@ -1,11 +1,13 @@
 // ignore_for_file: unused_import
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
+import 'package:provider/provider.dart';
 
-import 'package:flutter_application_noor_telawa/hasn_muslim/list_hadieth.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/list_hesn.dart';
 import 'package:flutter_application_noor_telawa/qraa/qraa_page.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
+
 
 class QuranHomePage extends StatelessWidget {
   const QuranHomePage({super.key});
@@ -13,7 +15,7 @@ class QuranHomePage extends StatelessWidget {
   // ================== COLORS ==================
   static const Color primaryGreen = Color(0xFF1F4F4A);
   static const Color pageBg = Color(0xFFF6F6F6);
-  static const Color subTextColor = Color(0xFF6F8F8A); // أوضح للنص الصغير
+  static const Color subTextColor = Color(0xFF6F8F8A);
 
   // ================== ASSETS ==================
   final String headerBg = 'assets/img/home.jpg';
@@ -27,137 +29,176 @@ class QuranHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: pageBg,
-      body: SafeArea(
-        top: false,
-        bottom: false,
-        child: Column(
-          children: [
-            // ================= HEADER =================
-            SizedBox(
-              height: 330,
-              child: Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Positioned.fill(
-                    child: Image.asset(headerBg, fit: BoxFit.cover),
-                  ),
-
-                  // 🔻 App Icon (نزلناه أكتر)
-                  Positioned(
-                    top: 56, // ⬅️ كان 40
-                    left: 20,
-                    child: Container(
-                      width: 48,
-                      height: 48,
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.92),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Image.asset(appIcon),
-                    ),
-                  ),
-
-                  // Surah Card
-                  Positioned(
-                    left: 22,
-                    right: 22,
-                    bottom: -18,
-                    child: _SurahCard(onTap: () {}),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 42),
-
-            // ================= GRID =================
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 22),
-                child: Column(
+    return Directionality(
+      textDirection: TextDirection.ltr, // أو ltr
+      child: Scaffold(
+        backgroundColor: pageBg,
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: Column(
+            children: [
+              // ================= HEADER =================
+              SizedBox(
+                height: 330,
+                child: Stack(
+                  clipBehavior: Clip.none,
                   children: [
-                    Expanded(
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: _BigCard(
-                              dark: true,
-                              title: 'التلاوة والترتيل',
-                              subtitle: 'انطلق في تلاوة القرآن الكريم',
-                              iconAsset: iconTilawa,
-                              onTap: () {
-                                Navigator.pushAndRemoveUntil(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const SelectSoraPage(),
-                                  ),
-                                  (route) => false,
-                                );
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: _BigCard(
-                              dark: false,
-                              title: 'الحفظ',
-                              subtitle: 'ابدأ بحفظ القرآن خطوة بخطوة',
-                              iconAsset: iconHefz,
-                              onTap: () {},
-                            ),
-                          ),
-                        ],
+                    Positioned.fill(
+                      child: Image.asset(headerBg, fit: BoxFit.cover),
+                    ),
+      
+                    Positioned(
+                      top: 56,
+                      left: 20,
+                      child: Container(
+                        width: 48,
+                        height: 48,
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.92),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Image.asset(appIcon),
                       ),
                     ),
-                    const SizedBox(height: 14),
-                    Expanded(
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: _BigCard(
-                              dark: false,
-                              title: 'السنه النبوية ',
-                              subtitle: 'تعرف علي الأحاديث والأذكار',
-                              iconAsset: iconTajweed,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => HesnMuslim(),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: _BigCard(
-                              dark: true,
-                              title: 'مكتبة القرّاء',
-                              subtitle: 'اختر القارئ وتعلّم أصول التلاوة',
-                              iconAsset: iconReaders,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => const SelectReaderPage(),
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
+      
+                    Positioned(
+                      left: 22,
+                      right: 22,
+                      bottom: -18,
+                      child: _SurahCard(onTap: () {}),
                     ),
-                    const SizedBox(height: 6),
                   ],
                 ),
               ),
-            ),
-          ],
+      
+              const SizedBox(height: 42),
+      
+              // ================= GRID =================
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 22),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: _BigCard(
+                                dark: true,
+                                title: tr(
+                                  context,
+                                  'Recitation & Tajweed',
+                                  'التلاوة والترتيل',
+                                ),
+                                subtitle: tr(
+                                  context,
+                                  'Begin your journey with Qur’an recitation',
+                                  'انطلق في تلاوة القرآن الكريم',
+                                ),
+                                iconAsset: iconTilawa,
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const SelectSoraPage(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: _BigCard(
+                                dark: false,
+                                title: tr(
+                                  context,
+                                  'Memorization',
+                                  'الحفظ',
+                                ),
+                                subtitle: tr(
+                                  context,
+                                  'Start memorizing the Qur’an step by step',
+                                  'ابدأ بحفظ القرآن خطوة بخطوة',
+                                ),
+                                iconAsset: iconHefz,
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const SelectSoraPage(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Expanded(
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: _BigCard(
+                                dark: false,
+                                title: tr(
+                                  context,
+                                  'Prophetic Sunnah',
+                                  'السنة النبوية',
+                                ),
+                                subtitle: tr(
+                                  context,
+                                  'Explore Hadiths and Daily Supplications',
+                                  'تعرف على الأحاديث والأذكار',
+                                ),
+                                iconAsset: iconTajweed,
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const HesnMuslim(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: _BigCard(
+                                dark: true,
+                                title: tr(
+                                  context,
+                                  'Reciters Library',
+                                  'مكتبة القرّاء',
+                                ),
+                                subtitle: tr(
+                                  context,
+                                  'Choose a reciter and learn recitation fundamentals',
+                                  'اختر القارئ وتعلّم أصول التلاوة',
+                                ),
+                                iconAsset: iconReaders,
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const SelectReaderPage(),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -198,9 +239,9 @@ class _SurahCard extends StatelessWidget {
               children: [
                 const Icon(Icons.menu_book_rounded, color: primaryGreen),
                 const Spacer(),
-                const Text(
-                  'سورة الفاتحة',
-                  style: TextStyle(
+                Text(
+                  tr(context, 'Surah Al-Fātiḥah', 'سورة الفاتحة'),
+                  style: const TextStyle(
                     fontFamily: 'Tajawal',
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
@@ -209,7 +250,7 @@ class _SurahCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  'آية (3)',
+                  tr(context, 'Verse (3)', 'آية (3)'),
                   style: TextStyle(
                     fontFamily: 'Tajawal',
                     fontSize: 14,
@@ -251,7 +292,7 @@ class _BigCard extends StatelessWidget {
     final subColor = dark ? Colors.white70 : subTextColor;
 
     return Directionality(
-      textDirection: TextDirection.rtl, // ✅ الحل
+      textDirection: TextDirection.rtl,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -273,16 +314,13 @@ class _BigCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // أيقونة أوضح ومتوازنة
                 Image.asset(
                   iconAsset,
                   width: 46,
                   height: 46,
                   color: dark ? Colors.white : null,
                 ),
-
                 const Spacer(),
-
                 Align(
                   alignment: Alignment.centerRight,
                   child: Text(
@@ -295,9 +333,7 @@ class _BigCard extends StatelessWidget {
                     ),
                   ),
                 ),
-
                 const SizedBox(height: 6),
-
                 Align(
                   alignment: Alignment.centerRight,
                   child: Text(

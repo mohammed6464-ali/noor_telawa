@@ -1,6 +1,7 @@
 // ignore_for_file: unused_field
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 
 class HadithDetailsPage extends StatefulWidget {
   final int hadithNumber;
@@ -49,40 +50,48 @@ class _HadithDetailsPageState extends State<HadithDetailsPage> {
                     children: [
                       // ================= HEADER =================
                       Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(22),
-                            gradient: const LinearGradient(
-                              colors: [primaryGreen, lightGreen],
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                'الحديث رقم ${widget.hadithNumber}',
-                                style: const TextStyle(
-                                  fontFamily: 'Tajawal',
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              const Text(
-                                'عن رسول الله ﷺ',
-                                style: TextStyle(
-                                  fontFamily: 'Tajawal',
-                                  fontSize: 16,
-                                  color: Colors.white70,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+  padding: const EdgeInsets.all(20),
+  child: Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(22),
+      gradient: const LinearGradient(
+        colors: [primaryGreen, lightGreen],
+      ),
+    ),
+    child: Column(
+      children: [
+        Text(
+          tr(
+            context,
+            'Hadith No. ${widget.hadithNumber}',
+            'الحديث رقم ${widget.hadithNumber}',
+          ),
+          style: const TextStyle(
+            fontFamily: 'Tajawal',
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          tr(
+            context,
+            'From the Messenger of Allah ﷺ',
+            'عن رسول الله ﷺ',
+          ),
+          style: const TextStyle(
+            fontFamily: 'Tajawal',
+            fontSize: 16,
+            color: Colors.white70,
+          ),
+        ),
+      ],
+    ),
+  ),
+),
 
                       const SizedBox(height: 12),
 

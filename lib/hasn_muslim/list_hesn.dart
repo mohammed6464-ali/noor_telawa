@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/azkar_evening_page.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/azkar_morning_page.dart';
+import 'package:flutter_application_noor_telawa/hasn_muslim/azkar_pre_sleep.dart';
+import 'package:flutter_application_noor_telawa/hasn_muslim/azkar_pro.dart';
+import 'package:flutter_application_noor_telawa/hasn_muslim/azkar_salat.dart';
+import 'package:flutter_application_noor_telawa/hasn_muslim/azkar_week.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/bukhari_list_Page.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/list_hadieth.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/tasbeh.dart';
+import 'package:flutter_application_noor_telawa/home_page.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 
 
 enum HadithSource {
@@ -13,7 +19,6 @@ enum HadithSource {
   azkar,
   tasbeeh,
 }
-
 class HesnMuslim extends StatelessWidget {
   const HesnMuslim({super.key});
 
@@ -36,7 +41,6 @@ class HesnMuslim extends StatelessWidget {
                     child: Container(color: pageBg),
                   ),
 
-                  // موجة 1
                   Positioned(
                     top: -50,
                     left: -40,
@@ -60,7 +64,6 @@ class HesnMuslim extends StatelessWidget {
                     ),
                   ),
 
-                  // موجة 2
                   Positioned(
                     top: 20,
                     left: -40,
@@ -84,22 +87,23 @@ class HesnMuslim extends StatelessWidget {
                     ),
                   ),
 
-                  // ===== Top Bar =====
+                  // 🔙 Back
                   Positioned(
                     top: 10,
                     left: 18,
-                    right: 18,
-                    child: Row(
-                      children: [
-                        IconButton(
-                          icon: const Icon(
-                            Icons.arrow_back_ios_new,
-                            color: primaryGreen,
+                    child: IconButton(
+                      icon: const Icon(
+                        Icons.arrow_back_ios_new,
+                        color: primaryGreen,
+                      ),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const QuranHomePage(),
                           ),
-                          onPressed: () => Navigator.pop(context),
-                        ),
-                        const Spacer(),
-                      ],
+                        );
+                      },
                     ),
                   ),
 
@@ -127,33 +131,39 @@ class HesnMuslim extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: const Column(
-  crossAxisAlignment: CrossAxisAlignment.center, // ✅
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: [
-    Text(
-      'السنّة والأذكار',
-      textAlign: TextAlign.center, // ✅
-      style: TextStyle(
-        fontFamily: 'Tajawal',
-        fontSize: 26,
-        fontWeight: FontWeight.w800,
-        color: Colors.white,
-      ),
-    ),
-    SizedBox(height: 14),
-    Text(
-      'اختر القسم الذي تريد قراءته',
-      textAlign: TextAlign.center, // ✅
-      style: TextStyle(
-        fontFamily: 'Tajawal',
-        fontSize: 18,
-        color: Colors.white70,
-      ),
-    ),
-  ],
-),
-
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            tr(
+                              context,
+                              'Sunnah & Azkar',
+                              'السنّة والأذكار',
+                            ),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontFamily: 'Tajawal',
+                              fontSize: 26,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            tr(
+                              context,
+                              'Choose the section you want to read',
+                              'اختر القسم الذي تريد قراءته',
+                            ),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontFamily: 'Tajawal',
+                              fontSize: 18,
+                              color: Colors.white70,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -168,7 +178,11 @@ class HesnMuslim extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 children: [
                   _SectionTile(
-                    title: 'الأربعون النووية',
+                    title: tr(
+                      context,
+                      'Al-Nawawi Forty Hadith',
+                      'الأربعون النووية',
+                    ),
                     icon: Icons.menu_book,
                     onTap: () {
                       Navigator.push(
@@ -182,57 +196,129 @@ class HesnMuslim extends StatelessWidget {
                     },
                   ),
                   _SectionTile(
-                    title: 'صحيح البخاري',
+                    title: tr(
+                      context,
+                      'Sahih Al-Bukhari',
+                      'صحيح البخاري',
+                    ),
                     icon: Icons.library_books,
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const BukhariListPage(
-                           
-                          ),
+                          builder: (_) => const BukhariListPage(),
                         ),
                       );
                     },
                   ),
                   _SectionTile(
-                    title: 'أذكار الصباح ',
+                    title: tr(
+                      context,
+                      'Morning Azkar',
+                      'أذكار الصباح',
+                    ),
                     icon: Icons.book,
                     onTap: () {
-                       Navigator.push(
+                      Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const AzkarMorningPage(
-                           
-                          ),
+                          builder: (_) => const AzkarMorningPage(),
                         ),
                       );
                     },
                   ),
                   _SectionTile(
-                    title: 'أذكار المساء',
+                    title: tr(
+                      context,
+                      'Evening Azkar',
+                      'أذكار المساء',
+                    ),
                     icon: Icons.wb_sunny,
                     onTap: () {
-                       Navigator.push(
+                      Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const AzkarEveningPage(
-                           
-                          ),
+                          builder: (_) => const AzkarEveningPage(),
                         ),
                       );
                     },
                   ),
                   _SectionTile(
-                    title: 'السبحة',
+                    title: tr(
+                      context,
+                      'Before Sleep Azkar',
+                      'أذكار النوم',
+                    ),
+                    icon: Icons.nightlight_round,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AzkarPreSleepPage(),
+                        ),
+                      );
+                    },
+                  ),
+                  _SectionTile(
+                    title: tr(
+                      context,
+                      'After Prayer Azkar',
+                      'أذكار الصلاة',
+                    ),
+                    icon: Icons.mosque,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AzkarSalatPage(),
+                        ),
+                      );
+                    },
+                  ),
+                  _SectionTile(
+                    title: tr(
+                      context,
+                      'Wake-up Azkar',
+                      'أذكار الاستيقاظ',
+                    ),
+                    icon: Icons.wb_twilight,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AzkarWeakPage(),
+                        ),
+                      );
+                    },
+                  ),
+                  _SectionTile(
+                    title: tr(
+                      context,
+                      'General Azkar',
+                      'أذكار عامة',
+                    ),
+                    icon: Icons.menu_book_outlined,
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AzkarProPage(),
+                        ),
+                      );
+                    },
+                  ),
+                  _SectionTile(
+                    title: tr(
+                      context,
+                      'Tasbeeh',
+                      'السبحة',
+                    ),
                     icon: Icons.circle,
                     onTap: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const TasbeehPage(
-                           
-                          ),
+                          builder: (_) => const TasbeehPage(),
                         ),
                       );
                     },
@@ -246,6 +332,7 @@ class HesnMuslim extends StatelessWidget {
     );
   }
 }
+
 
 // ================= TILE =================
 class _SectionTile extends StatelessWidget {

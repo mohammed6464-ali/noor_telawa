@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 
 class AzkarEveningPage extends StatefulWidget {
   const AzkarEveningPage({super.key});
@@ -102,42 +103,51 @@ class _AzkarEveningPageState extends State<AzkarEveningPage> {
 
   // ================= HEADER =================
   Widget _header() {
-    return Padding(
+  return Padding(
+    padding: const EdgeInsets.all(20),
+    child: Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(20),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(22),
-          gradient: const LinearGradient(
-            colors: [primaryGreen, lightGreen],
-          ),
-        ),
-        child: const Column(
-          children: [
-            Text(
-              'أذكار المساء',
-              style: TextStyle(
-                fontFamily: 'Tajawal',
-                fontSize: 26,
-                fontWeight: FontWeight.w800,
-                color: Colors.white,
-              ),
-            ),
-            SizedBox(height: 8),
-            Text(
-              'تحصين النفس قبل النوم',
-              style: TextStyle(
-                fontFamily: 'Tajawal',
-                fontSize: 16,
-                color: Colors.white70,
-              ),
-            ),
-          ],
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: const LinearGradient(
+          colors: [primaryGreen, lightGreen],
         ),
       ),
-    );
-  }
+      child: Column(
+        children: [
+          Text(
+            tr(
+              context,
+              'Evening Azkar',
+              'أذكار المساء',
+            ),
+            style: const TextStyle(
+              fontFamily: 'Tajawal',
+              fontSize: 26,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            tr(
+              context,
+              'Protecting oneself before sleep',
+              'تحصين النفس قبل النوم',
+            ),
+            style: const TextStyle(
+              fontFamily: 'Tajawal',
+              fontSize: 16,
+              color: Colors.white70,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 
   // ================= AZKAR LIST =================
   Widget _azkarList() {

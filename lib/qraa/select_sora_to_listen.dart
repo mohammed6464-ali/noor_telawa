@@ -1,8 +1,11 @@
 // ignore_for_file: unused_field
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/home_page.dart';
+import 'package:flutter_application_noor_telawa/qraa/qraa_page.dart';
 import 'package:flutter_application_noor_telawa/qraa/sorah_listen_page.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 import '../models/surah_model.dart';
 import '../services/quran_service.dart';
 
@@ -41,109 +44,135 @@ class _SelectSoraListenPageState extends State<SelectSoraListenPage> {
           children: [
             // ================= HEADER =================
             SizedBox(
-              height: 320,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Container(color: SelectSoraListenPage.pageBg),
-                  ),
-
-                  Positioned(
-                    top: -50,
-                    left: -40,
-                    right: -40,
-                    child: Opacity(
-                      opacity: 0.18,
-                      child: ClipPath(
-                        clipper: _WaveClipper1(),
-                        child: Container(
-                          height: 190,
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [Color(0xFF1F4F4A), Color(0xFF9CD6A0)],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  Positioned(
-                    top: 20,
-                    left: -40,
-                    right: -40,
-                    child: Opacity(
-                      opacity: 0.14,
-                      child: ClipPath(
-                        clipper: _WaveClipper2(),
-                        child: Container(
-                          height: 160,
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [Color(0xFF375F4E), Color(0xFFBFE8C3)],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                  // ⬅️ سهم الرجوع
-                  Positioned(
-                    top: 16,
-                    left: 16,
-                    child: IconButton(
-                      icon: const Icon(
-                        Icons.arrow_back_ios_new,
-                        color: SelectSoraListenPage.primaryGreen,
-                      ),
-                      onPressed: () => Navigator.pop(context),
-                    ),
-                  ),
-
-                  Positioned(
-                    left: 18,
-                    right: 18,
-                    top: 70,
-                    child: Container(
-                      height: 170,
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(22),
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF2E5B48), Color(0xFF9CD6A0)],
-                        ),
-                      ),
-                      child: Column(
-  crossAxisAlignment: CrossAxisAlignment.center, // ✅ في النص
-  children: [
-    const Text(
-      'الاستماع للقرآن',
-      textAlign: TextAlign.center, // ✅
-      style: TextStyle(
-        fontFamily: 'Tajawal',
-        fontSize: 26,
-        fontWeight: FontWeight.w800,
-        color: Colors.white,
+  height: 320,
+  child: Stack(
+    children: [
+      Positioned.fill(
+        child: Container(color: SelectSoraListenPage.pageBg),
       ),
-    ),
-    const SizedBox(height: 10),
-    Text(
-      'بصوت ${widget.readerName}',
-      textAlign: TextAlign.center, // ✅
-      style: const TextStyle(
-        fontFamily: 'Tajawal',
-        fontSize: 18,
-        color: Colors.white70,
-      ),
-    ),
-  ],
-),
 
-                    ),
-                  ),
-                ],
+      Positioned(
+        top: -50,
+        left: -40,
+        right: -40,
+        child: Opacity(
+          opacity: 0.18,
+          child: ClipPath(
+            clipper: _WaveClipper1(),
+            child: Container(
+              height: 190,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF1F4F4A),
+                    Color(0xFF9CD6A0),
+                  ],
+                ),
               ),
             ),
+          ),
+        ),
+      ),
+
+      Positioned(
+        top: 20,
+        left: -40,
+        right: -40,
+        child: Opacity(
+          opacity: 0.14,
+          child: ClipPath(
+            clipper: _WaveClipper2(),
+            child: Container(
+              height: 160,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF375F4E),
+                    Color(0xFFBFE8C3),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+
+      // ⬅️ سهم الرجوع (زي ما هو)
+      Positioned(
+        top: 16,
+        left: 16,
+        child: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: SelectSoraListenPage.primaryGreen,
+          ),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const SelectReaderPage(),
+              ),
+            );
+          },
+        ),
+      ),
+
+      // 🟩 TITLE CARD (ترجمة نص فقط)
+      Positioned(
+        left: 18,
+        right: 18,
+        top: 70,
+        child: Container(
+          height: 170,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFF2E5B48),
+                Color(0xFF9CD6A0),
+              ],
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                tr(
+                  context,
+                  'Listening to the Quran',
+                  'الاستماع للقرآن',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                tr(
+                  context,
+                  'Recited by ${widget.readerName}',
+                  'بصوت ${widget.readerName}',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 18,
+                  color: Colors.white70,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  ),
+),
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Directionality(

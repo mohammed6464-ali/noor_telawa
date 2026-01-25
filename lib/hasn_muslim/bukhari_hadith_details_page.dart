@@ -1,6 +1,7 @@
 // ignore_for_file: unused_field
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 
 class BukhariHadithDetailsPage extends StatefulWidget {
   final int hadithNumber;
@@ -62,52 +63,61 @@ class _BukhariHadithDetailsPageState
                     children: [
                       // ================= HEADER =================
                       Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(22),
-                            gradient: const LinearGradient(
-                              colors: [primaryGreen, lightGreen],
-                            ),
-                          ),
-                          child: Column(
-                            children: [
-                              Text(
-                                'الحديث رقم ${widget.hadithNumber}',
-                                style: const TextStyle(
-                                  fontFamily: 'Tajawal',
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              const Text(
-                                'من صحيح البخاري',
-                                style: TextStyle(
-                                  fontFamily: 'Tajawal',
-                                  fontSize: 16,
-                                  color: Colors.white70,
-                                ),
-                              ),
-                              if (chapterTitle.isNotEmpty) ...[
-                                const SizedBox(height: 10),
-                                Text(
-                                  chapterTitle,
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(
-                                    fontFamily: 'Tajawal',
-                                    fontSize: 15,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
+  padding: const EdgeInsets.all(20),
+  child: Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(22),
+      gradient: const LinearGradient(
+        colors: [primaryGreen, lightGreen],
+      ),
+    ),
+    child: Column(
+      children: [
+        Text(
+          tr(
+            context,
+            'Hadith No. ${widget.hadithNumber}',
+            'الحديث رقم ${widget.hadithNumber}',
+          ),
+          style: const TextStyle(
+            fontFamily: 'Tajawal',
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          tr(
+            context,
+            'From Sahih Al-Bukhari',
+            'من صحيح البخاري',
+          ),
+          style: const TextStyle(
+            fontFamily: 'Tajawal',
+            fontSize: 16,
+            color: Colors.white70,
+          ),
+        ),
+        if (chapterTitle.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Text(
+            chapterTitle, // 👈 سيبناه زي ما هو (غالبًا عربي ثابت)
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontFamily: 'Tajawal',
+              fontSize: 15,
+              color: Colors.white,
+            ),
+          ),
+        ],
+      ],
+    ),
+  ),
+),
+
 
                       const SizedBox(height: 12),
 

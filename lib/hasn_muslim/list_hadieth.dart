@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/list_hesn.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 import 'hadith_details_page.dart';
 import '../bottom_navi.dart';
 
@@ -50,138 +51,139 @@ class _HadithListPageState extends State<HadithListPage> {
           children: [
             // ================= HEADER =================
             SizedBox(
-              height: 320,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Container(color: HadithListPage.pageBg),
-                  ),
-
-                  // موجة 1
-                  Positioned(
-                    top: -50,
-                    left: -40,
-                    right: -40,
-                    child: Opacity(
-                      opacity: 0.18,
-                      child: ClipPath(
-                        clipper: _WaveClipper1(),
-                        child: Container(
-                          height: 190,
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Color(0xFF1F4F4A),
-                                Color(0xFF9CD6A0)
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // موجة 2
-                  Positioned(
-                    top: 20,
-                    left: -40,
-                    right: -40,
-                    child: Opacity(
-                      opacity: 0.14,
-                      child: ClipPath(
-                        clipper: _WaveClipper2(),
-                        child: Container(
-                          height: 160,
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Color(0xFF375F4E),
-                                Color(0xFFBFE8C3)
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // ===== Top Bar =====
-                  Positioned(
-                    top: 10,
-                    left: 18,
-                    right: 18,
-                    child: Row(
-                      children: [
-                        IconButton(
-                          icon: const Icon(
-                            Icons.arrow_back_ios_new,
-                            color: primaryGreen,
-                          ),
-                          onPressed: () {
-                            Navigator.pop(context);
-                          },
-                        ),
-                        const Spacer(),
-                      ],
-                    ),
-                  ),
-
-                  // ===== Header Card =====
-                  Positioned(
-                    left: 18,
-                    right: 18,
-                    top: 70,
-                    child: Container(
-                      height: 170,
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(22),
-                        gradient: const LinearGradient(
-                          colors: [
-                            Color(0xFF2E5B48),
-                            Color(0xFF9CD6A0)
-                          ],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 16,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: const Column(
-  crossAxisAlignment: CrossAxisAlignment.center, // ✅
-  mainAxisAlignment: MainAxisAlignment.center,
-  children: [
-    Text(
-      'الأحاديث النبوية',
-      textAlign: TextAlign.center, // ✅
-      style: TextStyle(
-        fontFamily: 'Tajawal',
-        fontSize: 26,
-        fontWeight: FontWeight.w800,
-        color: Colors.white,
+  height: 320,
+  child: Stack(
+    children: [
+      Positioned.fill(
+        child: Container(color: HadithListPage.pageBg),
       ),
-    ),
-    SizedBox(height: 14),
-    Text(
-      'اقرأ وتأمل في كلام رسول الله ﷺ',
-      textAlign: TextAlign.center, // ✅
-      style: TextStyle(
-        fontFamily: 'Tajawal',
-        fontSize: 18,
-        color: Colors.white70,
-      ),
-    ),
-  ],
-),
 
-                    ),
-                  ),
-                ],
+      // موجة 1
+      Positioned(
+        top: -50,
+        left: -40,
+        right: -40,
+        child: Opacity(
+          opacity: 0.18,
+          child: ClipPath(
+            clipper: _WaveClipper1(),
+            child: Container(
+              height: 190,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF1F4F4A),
+                    Color(0xFF9CD6A0),
+                  ],
+                ),
               ),
             ),
+          ),
+        ),
+      ),
+
+      // موجة 2
+      Positioned(
+        top: 20,
+        left: -40,
+        right: -40,
+        child: Opacity(
+          opacity: 0.14,
+          child: ClipPath(
+            clipper: _WaveClipper2(),
+            child: Container(
+              height: 160,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF375F4E),
+                    Color(0xFFBFE8C3),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+
+      // 🔙 Back button (زي ما هو)
+      Positioned(
+        top: 10,
+        left: 18,
+        child: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: primaryGreen,
+          ),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+
+      // ===== Header Card (نص مترجم فقط) =====
+      Positioned(
+        left: 18,
+        right: 18,
+        top: 70,
+        child: Container(
+          height: 170,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFF2E5B48),
+                Color(0xFF9CD6A0),
+              ],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 16,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                tr(
+                  context,
+                  'Prophetic Hadiths',
+                  'الأحاديث النبوية',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                tr(
+                  context,
+                  'Read and reflect on the words of the Messenger of Allah ﷺ',
+                  'اقرأ وتأمل في كلام رسول الله ﷺ',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 18,
+                  color: Colors.white70,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  ),
+),
+
 
             // ================= SEARCH =================
             Padding(

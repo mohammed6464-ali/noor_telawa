@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/bukhari_hadith_details_page.dart';
 import 'package:flutter_application_noor_telawa/hasn_muslim/list_hadieth.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 
 class BukhariListPage extends StatefulWidget {
   const BukhariListPage({super.key});
@@ -60,24 +61,32 @@ Padding(
             ],
           ),
         ),
-        child: const Column(
-          crossAxisAlignment: CrossAxisAlignment.center, // ✅ النص في النص
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Text(
-              'صحيح البخاري',
+              tr(
+                context,
+                'Sahih Al-Bukhari',
+                'صحيح البخاري',
+              ),
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontFamily: 'Tajawal',
                 fontSize: 26,
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
               ),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Text(
-              'أحاديث الإمام البخاري رحمه الله',
+              tr(
+                context,
+                'Hadiths of Imam Al-Bukhari رحمه الله',
+                'أحاديث الإمام البخاري رحمه الله',
+              ),
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontFamily: 'Tajawal',
                 fontSize: 18,
                 color: Colors.white70,
@@ -87,7 +96,7 @@ Padding(
         ),
       ),
 
-      // زر الرجوع ⬅️
+      // زر الرجوع ⬅️ (زي ما هو)
       Positioned(
         left: 8,
         top: 8,
@@ -102,6 +111,7 @@ Padding(
     ],
   ),
 ),
+
 
             // ===== Search =====
             Padding(

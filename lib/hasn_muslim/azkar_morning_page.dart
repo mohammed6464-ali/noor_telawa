@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 
 class AzkarMorningPage extends StatefulWidget {
   const AzkarMorningPage({super.key});
@@ -68,40 +69,49 @@ class _AzkarMorningPageState extends State<AzkarMorningPage> {
                   child: Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.all(20),
-                        child: Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(20),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(22),
-                            gradient: const LinearGradient(
-                              colors: [primaryGreen, lightGreen],
-                            ),
-                          ),
-                          child: const Column(
-                            children: [
-                              Text(
-                                'أذكار الصباح',
-                                style: TextStyle(
-                                  fontFamily: 'Tajawal',
-                                  fontSize: 26,
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              SizedBox(height: 8),
-                              Text(
-                                'تحصين اليوم بذكر الله',
-                                style: TextStyle(
-                                  fontFamily: 'Tajawal',
-                                  fontSize: 16,
-                                  color: Colors.white70,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+  padding: const EdgeInsets.all(20),
+  child: Container(
+    width: double.infinity,
+    padding: const EdgeInsets.all(20),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(22),
+      gradient: const LinearGradient(
+        colors: [primaryGreen, lightGreen],
+      ),
+    ),
+    child: Column(
+      children: [
+        Text(
+          tr(
+            context,
+            'Morning Azkar',
+            'أذكار الصباح',
+          ),
+          style: const TextStyle(
+            fontFamily: 'Tajawal',
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          tr(
+            context,
+            'Starting the day with remembrance of Allah',
+            'تحصين اليوم بذكر الله',
+          ),
+          style: const TextStyle(
+            fontFamily: 'Tajawal',
+            fontSize: 16,
+            color: Colors.white70,
+          ),
+        ),
+      ],
+    ),
+  ),
+),
+
                       Expanded(
                         child: SingleChildScrollView(
                           padding: const EdgeInsets.symmetric(horizontal: 18),

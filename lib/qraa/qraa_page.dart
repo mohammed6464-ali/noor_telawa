@@ -2,8 +2,11 @@
 
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/language_provider.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_application_noor_telawa/qraa/select_sora_to_listen.dart';
+import 'package:provider/provider.dart';
 
 // ================= PAGE =================
 class SelectReaderPage extends StatefulWidget {
@@ -63,119 +66,137 @@ class _SelectReaderPageState extends State<SelectReaderPage> {
           child: Column(
             children: [
               // ================= HEADER =================
-              SizedBox(
-                height: 300,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: Container(color: SelectReaderPage.pageBg),
-                    ),
-
-                    Positioned(
-                      top: -50,
-                      left: -40,
-                      right: -40,
-                      child: Opacity(
-                        opacity: 0.18,
-                        child: ClipPath(
-                          clipper: _WaveClipper1(),
-                          child: Container(
-                            height: 190,
-                            decoration: const BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [Color(0xFF1F4F4A), Color(0xFF9CD6A0)],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-
-                    Positioned(
-                      top: 20,
-                      left: -40,
-                      right: -40,
-                      child: Opacity(
-                        opacity: 0.14,
-                        child: ClipPath(
-                          clipper: _WaveClipper2(),
-                          child: Container(
-                            height: 160,
-                            decoration: const BoxDecoration(
-                              gradient: LinearGradient(
-                                colors: [Color(0xFF375F4E), Color(0xFFBFE8C3)],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 16,
-                      left: 16,
-                      child: IconButton(
-                        icon: Transform.rotate(
-                          angle: 3.1416,
-                          child: const Icon(
-                            Icons.arrow_back_ios_new,
-                            color: SelectReaderPage.primaryGreen,
-                          ),
-                        ),
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                    ),
-                    Positioned(
-                      left: 18,
-                      right: 18,
-                      top: 80,
-                      child: Container(
-                        height: 150,
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(22),
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF2E5B48), Color(0xFF9CD6A0)],
-                          ),
-
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.1),
-                              blurRadius: 16,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
-                        ),
-                        child: const Column(
-  crossAxisAlignment: CrossAxisAlignment.center, // ✅
-  children: [
-    Text(
-      'اختر القارئ',
-      textAlign: TextAlign.center, // ✅
-      style: TextStyle(
-        fontFamily: 'Tajawal',
-        fontSize: 26,
-        fontWeight: FontWeight.w800,
-        color: Colors.white,
+              // ================= HEADER =================
+SizedBox(
+  height: 300,
+  child: Stack(
+    children: [
+      Positioned.fill(
+        child: Container(color: SelectReaderPage.pageBg),
       ),
-    ),
-    SizedBox(height: 14),
-    Text(
-      'ابدأ رحلتك مع تلاوة عطرة',
-      textAlign: TextAlign.center, // ✅
-      style: TextStyle(
-        fontFamily: 'Tajawal',
-        fontSize: 18,
-        color: Colors.white70,
-      ),
-    ),
-  ],
-),
 
-                      ),
-                    ),
+      Positioned(
+        top: -50,
+        left: -40,
+        right: -40,
+        child: Opacity(
+          opacity: 0.18,
+          child: ClipPath(
+            clipper: _WaveClipper1(),
+            child: Container(
+              height: 190,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF1F4F4A),
+                    Color(0xFF9CD6A0),
                   ],
                 ),
               ),
+            ),
+          ),
+        ),
+      ),
+
+      Positioned(
+        top: 20,
+        left: -40,
+        right: -40,
+        child: Opacity(
+          opacity: 0.14,
+          child: ClipPath(
+            clipper: _WaveClipper2(),
+            child: Container(
+              height: 160,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF375F4E),
+                    Color(0xFFBFE8C3),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+
+      // 🔙 BACK BUTTON (ثابت – من غير أي لعب)
+      Positioned(
+        top: 16,
+        left: 16,
+        child: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: SelectReaderPage.primaryGreen,
+          ),
+          onPressed: () => Navigator.pop(context),
+        ),
+      ),
+
+      // 🟩 TITLE CARD (النصوص بس هي اللي بتتغير)
+      Positioned(
+        left: 18,
+        right: 18,
+        top: 80,
+        child: Container(
+          height: 150,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFF2E5B48),
+                Color(0xFF9CD6A0),
+              ],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 16,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                tr(
+                  context,
+                  'Choose the Reciter',
+                  'اختر القارئ',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                tr(
+                  context,
+                  'Start your journey with beautiful recitation',
+                  'ابدأ رحلتك مع تلاوة عطرة',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 18,
+                  color: Colors.white70,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  ),
+),
+
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Container(

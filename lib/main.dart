@@ -1,24 +1,23 @@
 // ignore_for_file: unused_import
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_noor_telawa/tilawa_pages/live_recorder_page.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/language_provider.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
-
-import 'package:flutter_application_noor_telawa/auth_page.dart';
-import 'package:flutter_application_noor_telawa/bottom_navi.dart';
-import 'package:flutter_application_noor_telawa/home_page.dart';
-import 'package:flutter_application_noor_telawa/qraa/qraa_page.dart';
-import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
-import 'package:flutter_application_noor_telawa/splash_page.dart';
-import 'package:flutter_application_noor_telawa/tilawa_pages/telawa_page.dart';
 
 import 'theme/app_theme.dart';
 import 'theme/theme_provider.dart';
 
+
+import 'package:flutter_application_noor_telawa/splash_page.dart';
+
 void main() {
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => ThemeProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => LanguageProvider()),
+      ],
       child: const MyApp(),
     ),
   );
@@ -30,13 +29,32 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final themeProvider = context.watch<ThemeProvider>();
+    final languageProvider = context.watch<LanguageProvider>();
 
     return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: themeProvider.themeMode,
-      home: const SplashPage(), // أو SplashPage لو عندك
-    );
+  debugShowCheckedModeBanner: false,
+
+  // 👇👇 الحل هنا
+  localizationsDelegates: const [
+    GlobalMaterialLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+  ],
+
+  supportedLocales: const [
+    Locale('ar'),
+    Locale('en'),
+  ],
+
+  locale: context.watch<LanguageProvider>().isArabic
+      ? const Locale('ar')
+      : const Locale('en'),
+
+  theme: AppTheme.lightTheme,
+  darkTheme: AppTheme.darkTheme,
+  themeMode: themeProvider.themeMode,
+  home: const SplashPage(),
+);
+
   }
 }

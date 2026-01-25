@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_noor_telawa/bottom_navi.dart';
 import 'package:flutter_application_noor_telawa/home_page.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/telawa_page.dart';
+import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 import '../../models/surah_model.dart';
 import '../../services/quran_service.dart';
 
@@ -48,144 +49,146 @@ class _SelectSoraPageState extends State<SelectSoraPage> {
         child: Column(
           children: [
             // ================= HEADER =================
-            SizedBox(
-              height: 320,
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Container(color: SelectSoraPage.pageBg),
-                  ),
+            // ================= HEADER =================
+SizedBox(
+  height: 320,
+  child: Stack(
+    children: [
+      Positioned.fill(
+        child: Container(color: SelectSoraPage.pageBg),
+      ),
 
-                  // موجة 1
-                  Positioned(
-                    top: -50,
-                    left: -40,
-                    right: -40,
-                    child: Opacity(
-                      opacity: 0.18,
-                      child: ClipPath(
-                        clipper: _WaveClipper1(),
-                        child: Container(
-                          height: 190,
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [Color(0xFF1F4F4A), Color(0xFF9CD6A0)],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // موجة 2
-                  Positioned(
-                    top: 20,
-                    left: -40,
-                    right: -40,
-                    child: Opacity(
-                      opacity: 0.14,
-                      child: ClipPath(
-                        clipper: _WaveClipper2(),
-                        child: Container(
-                          height: 160,
-                          decoration: const BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [Color(0xFF375F4E), Color(0xFFBFE8C3)],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  // ===== Top Bar =====
-                  Positioned(
-                    top: 10,
-                    left: 18,
-                    right: 18,
-                    child: Row(
-                      children: [
-                        IconButton(
-                          icon: const Icon(
-                            Icons.arrow_back_ios_new,
-                            color: SelectSoraPage.primaryGreen,
-                          ),
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => MainBottomNavPage(),
-                              ),
-                            );
-                          },
-                        ),
-                        //Image.asset(appIcon, width: 28),
-                        const SizedBox(width: 10),
-                        /*const Text(
-                          'التلاوه',
-                          style: TextStyle(
-                            fontFamily: 'Tajawal',
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            color: primaryGreen,
-                          ),
-                        ),*/
-                        const Spacer(),
-                      ],
-                    ),
-                  ),
-
-                  // ===== Header Card =====
-                  Positioned(
-                    left: 18,
-                    right: 18,
-                    top: 70,
-                    child: Container(
-                      height: 170,
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(22),
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF2E5B48), Color(0xFF9CD6A0)],
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 16,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: const Column(
-                        crossAxisAlignment: CrossAxisAlignment.center, // ✅
-                        children: [
-                          Text(
-                            'مرحبا بك',
-                            textAlign: TextAlign.center, // ✅
-                            style: TextStyle(
-                              fontFamily: 'Tajawal',
-                              fontSize: 26,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                            ),
-                          ),
-                          SizedBox(height: 14),
-                          Text(
-                            'اختر السورة وابدأ التلاوة',
-                            textAlign: TextAlign.center, // ✅
-                            style: TextStyle(
-                              fontFamily: 'Tajawal',
-                              fontSize: 18,
-                              color: Colors.white70,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
+      // موجة 1
+      Positioned(
+        top: -50,
+        left: -40,
+        right: -40,
+        child: Opacity(
+          opacity: 0.18,
+          child: ClipPath(
+            clipper: _WaveClipper1(),
+            child: Container(
+              height: 190,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF1F4F4A),
+                    Color(0xFF9CD6A0),
+                  ],
+                ),
               ),
             ),
+          ),
+        ),
+      ),
+
+      // موجة 2
+      Positioned(
+        top: 20,
+        left: -40,
+        right: -40,
+        child: Opacity(
+          opacity: 0.14,
+          child: ClipPath(
+            clipper: _WaveClipper2(),
+            child: Container(
+              height: 160,
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFF375F4E),
+                    Color(0xFFBFE8C3),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+
+      // 🔙 Back Button (زي ما هو – لا تغيير)
+      Positioned(
+        top: 10,
+        left: 18,
+        child: IconButton(
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: SelectSoraPage.primaryGreen,
+          ),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const QuranHomePage(),
+              ),
+            );
+          },
+        ),
+      ),
+
+      // ===== Header Card =====
+      Positioned(
+        left: 18,
+        right: 18,
+        top: 70,
+        child: Container(
+          height: 170,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(22),
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xFF2E5B48),
+                Color(0xFF9CD6A0),
+              ],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.1),
+                blurRadius: 16,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                tr(
+                  context,
+                  'Welcome',
+                  'مرحباً بك',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 26,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                tr(
+                  context,
+                  'Choose a surah and start reciting',
+                  'اختر السورة وابدأ التلاوة',
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'Tajawal',
+                  fontSize: 18,
+                  color: Colors.white70,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  ),
+),
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Directionality(
