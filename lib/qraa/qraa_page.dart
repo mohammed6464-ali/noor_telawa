@@ -2,6 +2,7 @@
 
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/home_page.dart';
 import 'package:flutter_application_noor_telawa/tranzlate/language_provider.dart';
 import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 import 'package:http/http.dart' as http;
@@ -130,7 +131,12 @@ SizedBox(
             Icons.arrow_back_ios_new,
             color: SelectReaderPage.primaryGreen,
           ),
-          onPressed: () => Navigator.pop(context),
+          onPressed: () {Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const QuranHomePage(),
+                        ),
+                      );},
         ),
       ),
 

@@ -343,6 +343,7 @@ class _SurahListenPageState extends State<SurahListenPage> {
   // ================= UI =================
   @override
   Widget build(BuildContext context) {
+    final isLtr = Directionality.of(context) == TextDirection.ltr;
     if (loading) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator(color: primaryGreen)),
@@ -356,7 +357,7 @@ class _SurahListenPageState extends State<SurahListenPage> {
           children: [
             PageView.builder(
               controller: _pageController,
-              reverse: true,
+              reverse: isLtr,
               itemCount: surahPages.length,
               onPageChanged: (index) {
                 setState(() {

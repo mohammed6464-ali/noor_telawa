@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_application_noor_telawa/services/quran_api_service.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/tafsier.dart';
 
 class SurahReadPage extends StatefulWidget {
@@ -66,28 +67,26 @@ class _SurahReadPageState extends State<SurahReadPage> {
 
   // ================= LOAD SURAH TEXT =================
   Future<void> _loadSurahText() async {
-    final raw = await rootBundle.loadString('assets/quran/quran_text.json');
-    final List<dynamic> data = json.decode(raw);
+  surahText.clear();
 
-    for (final item in data) {
-      if (item['surah_number'] == widget.surahNumber) {
-        surahText[item['verse_number']] = item['content'];
-      }
-    }
+  final apiText =
+      await QuranApiService.getSurahText(widget.surahNumber);
 
-    if (widget.surahNumber != 1 && widget.surahNumber != 9) {
-      final firstAyah = surahText[1];
-      if (firstAyah != null) {
-        surahText[1] = firstAyah
-            .replaceFirst(
-              RegExp(r'^بِسْمِ\s*ٱللَّهِ\s*ٱلرَّحْمَـٰنِ\s*ٱلرَّحِيمِ'),
-              '',
-            )
-            .trim();
-      }
+  surahText.addAll(apiText);
+
+  // إزالة البسملة زي ما كنت عامل
+  if (widget.surahNumber != 1 && widget.surahNumber != 9) {
+    final firstAyah = surahText[1];
+    if (firstAyah != null) {
+      surahText[1] = firstAyah
+          .replaceFirst(
+            RegExp(r'^بِسْمِ\s*ٱللَّهِ\s*ٱلرَّحْمَـٰنِ\s*ٱلرَّحِيمِ'),
+            '',
+          )
+          .trim();
     }
   }
-
+}
   // ================= LOAD PAGES =================
   Future<void> _loadPages() async {
     final raw = await rootBundle.loadString('assets/quran/quran_pages.json');
@@ -252,6 +251,8 @@ else
   // ================= MAIN UI =================
   @override
   Widget build(BuildContext context) {
+    final isLtr = Directionality.of(context) == TextDirection.ltr;
+
     if (loading) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator(color: primaryGreen)),
@@ -265,13 +266,14 @@ else
         child: Stack(
           children: [
             PageView.builder(
-              controller: _pageController,
-              reverse: true,
-              itemCount: surahPages.length,
-              itemBuilder: (context, index) {
-                return buildMushafPage(surahPages[index], index == 0);
-              },
-            ),
+  controller: _pageController,
+  reverse: isLtr, // 🔥 هنا الحل
+  itemCount: surahPages.length,
+  itemBuilder: (context, index) {
+    return buildMushafPage(surahPages[index], index == 0);
+  },
+),
+
 
             AnimatedPositioned(
               duration: const Duration(milliseconds: 250),
