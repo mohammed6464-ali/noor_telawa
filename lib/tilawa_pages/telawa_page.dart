@@ -1,5 +1,11 @@
 // ignore_for_file: unused_field
 
+/// Legacy verse-flow reader (API Uthmani text + filtered page ranges).
+///
+/// Recitation / memorization navigation now opens [MushafReaderPage] instead,
+/// which renders the printed Madani Mushaf (QCF V2, 604 pages) offline.
+/// This file is kept only as a temporary reference and is not linked from the UI.
+
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

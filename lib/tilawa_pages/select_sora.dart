@@ -1,12 +1,10 @@
 // ignore_for_file: unused_import, unused_local_variable, unused_field
 
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_application_noor_telawa/bottom_navi.dart';
 import 'package:flutter_application_noor_telawa/home_page.dart';
-import 'package:flutter_application_noor_telawa/tilawa_pages/telawa_page.dart';
+import 'package:flutter_application_noor_telawa/mushaf/mushaf_reader_page.dart';
+import 'package:flutter_application_noor_telawa/mushaf/mushaf_repository.dart';
 import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 import '../../models/surah_model.dart';
 import '../../services/quran_service.dart';
@@ -29,17 +27,6 @@ class _SelectSoraPageState extends State<SelectSoraPage> {
   final TextEditingController _searchCtrl = TextEditingController();
   String searchText = '';
   final String appIcon = 'assets/icon/icon.png';
-
-  int getFirstPageOfSurah(int surahNumber, List<dynamic> pageData) {
-    for (int i = 0; i < pageData.length; i++) {
-      for (final range in pageData[i]) {
-        if (range['surah'] == surahNumber) {
-          return i + 1; // page number
-        }
-      }
-    }
-    return 1;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -317,32 +304,23 @@ SizedBox(
                       return InkWell(
                         borderRadius: BorderRadius.circular(14),
                         onTap: () async {
-                          final raw = await rootBundle.loadString(
-                            'assets/quran/quran_pages.json',
-                          );
-                          final pageData = json.decode(raw);
-
-                          final firstPage = getFirstPageOfSurah(
-                            index + 1,
-                            pageData,
-                          );
-
+                          final mushaf = await MushafRepository.instance.index();
+                          final startPage = mushaf.surah(s.id).startPage;
+                          if (!context.mounted) return;
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => SurahReadPage(
-                                surahNumber: index + 1, // رقم السورة
-                                surahName: s.titleAr, // اسم السورة
+                              builder: (_) => MushafReaderPage(
+                                initialPage: startPage,
                               ),
                             ),
                           );
                         },
-
                         child: SurahTile(
                           latin: s.titleEn,
                           arabic: s.titleAr,
                           ayat: s.count,
-                          index: index + 1,
+                          index: s.id,
                         ),
                       );
                     },

@@ -266,7 +266,7 @@ class _SelectSoraListenPageState extends State<SelectSoraListenPage> {
 
                   // ✅ الفلترة هنا
                   final filteredSurahs = allSurahs.where((s) {
-                    final surahNumber = allSurahs.indexOf(s) + 1;
+                    final surahNumber = s.id;
 
                     final matchesReader = widget.surahList.contains(
                       surahNumber,
@@ -287,8 +287,7 @@ class _SelectSoraListenPageState extends State<SelectSoraListenPage> {
                     itemCount: filteredSurahs.length,
                     itemBuilder: (context, index) {
                       final s = filteredSurahs[index];
-                      final surahNumber =
-                          allSurahs.indexOf(s) + 1; // الرقم الحقيقي
+                      final surahNumber = s.id;
 
                       return InkWell(
                         borderRadius: BorderRadius.circular(14),

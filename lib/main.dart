@@ -1,13 +1,13 @@
 // ignore_for_file: unused_import
 
 import 'package:flutter/material.dart';
+import 'package:flutter_application_noor_telawa/mushaf/reading_progress.dart';
 import 'package:flutter_application_noor_telawa/tranzlate/language_provider.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import 'theme/app_theme.dart';
 import 'theme/theme_provider.dart';
-
 
 import 'package:flutter_application_noor_telawa/splash_page.dart';
 
@@ -17,6 +17,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => LanguageProvider()),
+        ChangeNotifierProvider.value(value: ReadingProgress.instance),
       ],
       child: const MyApp(),
     ),

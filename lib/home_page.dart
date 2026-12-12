@@ -5,6 +5,11 @@ import 'package:flutter_application_noor_telawa/tranzlate/tr.dart';
 import 'package:provider/provider.dart';
 
 import 'package:flutter_application_noor_telawa/hasn_muslim/list_hesn.dart';
+import 'package:flutter_application_noor_telawa/mushaf/mushaf_models.dart';
+import 'package:flutter_application_noor_telawa/mushaf/mushaf_reader_page.dart';
+import 'package:flutter_application_noor_telawa/mushaf/mushaf_repository.dart';
+import 'package:flutter_application_noor_telawa/mushaf/reading_progress.dart';
+import 'package:flutter_application_noor_telawa/mushaf/widgets/mushaf_ornaments.dart';
 import 'package:flutter_application_noor_telawa/qraa/qraa_page.dart';
 import 'package:flutter_application_noor_telawa/tilawa_pages/select_sora.dart';
 
@@ -67,7 +72,7 @@ class QuranHomePage extends StatelessWidget {
                       left: 22,
                       right: 22,
                       bottom: -18,
-                      child: _SurahCard(onTap: () {}),
+                      child: const _ContinueReadingCard(),
                     ),
                   ],
                 ),
@@ -205,22 +210,59 @@ class QuranHomePage extends StatelessWidget {
   }
 }
 
-// ================== SURAH CARD ==================
-class _SurahCard extends StatelessWidget {
-  final VoidCallback onTap;
-  const _SurahCard({required this.onTap});
+// ================== CONTINUE READING ==================
+class _ContinueReadingCard extends StatefulWidget {
+  const _ContinueReadingCard();
 
+  @override
+  State<_ContinueReadingCard> createState() => _ContinueReadingCardState();
+}
+
+class _ContinueReadingCardState extends State<_ContinueReadingCard> {
   static const Color primaryGreen = Color(0xFF1F4F4A);
+
+  MushafIndex? _index;
+  int _page = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final progress = ReadingProgress.instance;
+    await progress.load();
+    final index = await MushafRepository.instance.index();
+    if (!mounted) return;
+    setState(() {
+      _index = index;
+      _page = progress.lastPage ?? 1;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    final index = _index;
+    final surahName = index == null
+        ? tr(context, 'Al-Fatihah', 'الفاتحة')
+        : index.surahOfPage(_page).nameAr;
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(14),
-          onTap: onTap,
+          onTap: () async {
+            await Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => MushafReaderPage(initialPage: _page),
+              ),
+            );
+            if (mounted) _load();
+          },
           child: Container(
             height: 62,
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -239,18 +281,25 @@ class _SurahCard extends StatelessWidget {
               children: [
                 const Icon(Icons.menu_book_rounded, color: primaryGreen),
                 const Spacer(),
-                Text(
-                  tr(context, 'Surah Al-Fātiḥah', 'سورة الفاتحة'),
-                  style: const TextStyle(
-                    fontFamily: 'Tajawal',
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: primaryGreen,
+                Flexible(
+                  child: Text(
+                    tr(context, 'Surah $surahName', 'سورة $surahName'),
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Tajawal',
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                      color: primaryGreen,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  tr(context, 'Verse (3)', 'آية (3)'),
+                  tr(
+                    context,
+                    'Page ${toArabicDigits(_page)}',
+                    'صفحة ${toArabicDigits(_page)}',
+                  ),
                   style: TextStyle(
                     fontFamily: 'Tajawal',
                     fontSize: 14,
